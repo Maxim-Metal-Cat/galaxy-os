@@ -33,10 +33,19 @@
     });
   }
 
+  /* Профиль из мастера настройки; до настройки — демо-пользователь «Галактика». */
+  const sys = { fullName: 'Галактика', username: 'galaxy', hostname: 'galaxy-os', locale: 'ru-RU', password: '', hint: '', language: 'ru' };
+  function syncProfile() {
+    const u = G.setup ? G.setup.user() : null;
+    if (u) Object.assign(sys, u);
+    G.user = Object.assign({}, sys);
+  }
+
   /* ---------- Элементы ---------- */
   const el = {
     boot: $('boot'), bootFill: $('boot-fill'), bootHint: $('boot-hint'), bootLogo: $('boot-logo'),
     lock: $('lock'), lockDate: $('lock-date'), lockTime: $('lock-time'), lockForm: $('lock-form'), lockPass: $('lock-pass'),
+    lockName: $('lock-name'), lockAvatar: $('lock-avatar'), lockMsg: $('lock-msg'), lockHint: $('lock-hint'), setup: $('setup'),
     powerOff: $('power-off'), powerOffLogo: $('power-off-logo'), powerOn: $('power-on'),
     desktop: $('desktop'), wallpaper: $('wallpaper'),
     menubar: $('menubar'), galaxyBtn: $('galaxy-btn'), mbLogo: $('mb-logo'), appMenus: $('app-menus'),
@@ -114,15 +123,15 @@
 
   /* ---------- Часы ---------- */
   function fmtTime(d) {
-    try { return d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
+    try { return d.toLocaleTimeString(sys.locale, { hour: '2-digit', minute: '2-digit' }); }
     catch (e) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   }
   function fmtDate(d) {
-    try { return d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', ''); }
+    try { return d.toLocaleDateString(sys.locale, { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', ''); }
     catch (e) { return d.getDate() + '.' + (d.getMonth() + 1); }
   }
   function fmtLongDate(d) {
-    try { return d.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+    try { return d.toLocaleDateString(sys.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
     catch (e) { return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); }
   }
   function updateClock() {
@@ -141,8 +150,19 @@
     updateClock();
     clockTimer = setInterval(updateClock, 1000);
   }
+  function setupOpen() { return !!(el.setup && !el.setup.classList.contains('hidden')); }
+  function fillLock() {
+    const s = G.setup ? G.setup.lock() : null;
+    el.lockName.textContent = sys.fullName;
+    el.lockAvatar.textContent = (sys.fullName.trim().charAt(0) || 'G').toUpperCase();
+    el.lockPass.placeholder = s ? s.placeholder : 'Введите пароль';
+    el.lockHint.textContent = !s ? '' : sys.password ? (sys.hint ? s.hintPrefix + sys.hint : s.prompt) : s.demo;
+    el.lockMsg.textContent = '';
+    el.lockForm.classList.remove('shake');
+  }
   function showLock() {
     closeAllOverlays();
+    fillLock();
     el.lock.classList.remove('hidden', 'leaving');
     el.lock.setAttribute('aria-hidden', 'false');
     el.lockPass.value = '';
@@ -150,17 +170,67 @@
     setTimeout(() => { try { el.lockPass.focus({ preventScroll: true }); } catch (e) { el.lockPass.focus(); } }, 60);
   }
   function lockScreen() {
-    if (!el.lock.classList.contains('hidden')) return;
+    if (!el.lock.classList.contains('hidden') || setupOpen()) return;
     showLock();
   }
   function unlockScreen() {
     if (el.lock.classList.contains('hidden')) return;
     el.lock.classList.add('leaving');
     el.lock.setAttribute('aria-hidden', 'true');
+    const s = G.setup.lock();
     setTimeout(() => { el.lock.classList.add('hidden'); el.lock.classList.remove('leaving'); }, 460);
-    setTimeout(() => { G.notify('Galaxy OS 26.12', 'Добро пожаловать! Нажмите на значок Galaxy слева сверху, чтобы открыть меню.', 'galaxy'); }, 700);
+    setTimeout(() => { G.notify('Galaxy OS 26.12', s.welcome, 'galaxy'); }, 700);
   }
-  el.lockForm.addEventListener('submit', (e) => { e.preventDefault(); unlockScreen(); });
+  el.lockForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (sys.password && el.lockPass.value !== sys.password) {
+      el.lockMsg.textContent = G.setup.lock().wrong;
+      el.lockForm.classList.remove('shake');
+      void el.lockForm.offsetWidth; // перезапуск анимации «дрожания» при повторной ошибке
+      el.lockForm.classList.add('shake');
+      el.lockPass.value = '';
+      el.lockPass.focus();
+      return;
+    }
+    el.lockPass.value = '';
+    el.lockMsg.textContent = '';
+    unlockScreen();
+  });
+
+  /* ---------- Мастер первоначальной настройки ---------- */
+  function applySetupProfile(p) {
+    syncProfile();
+    if (!p) return;
+    // setPref всегда, даже если значение совпало: во время мастера оформление менялось только как предпросмотр
+    G.setPref('theme', p.appearance);
+    G.setPref('accent', p.accent);
+    G.setPref('wallpaper', p.wallpaper);
+    updateClock();
+  }
+  function launchSetup(lockAfter) {
+    if (!G.setup) return;
+    closeAllOverlays();
+    el.lock.classList.add('hidden');
+    el.lock.classList.remove('leaving');
+    G.setup.run({
+      seed: lockAfter ? null : { appearance: G.state.theme, accent: G.state.accent, wallpaper: G.state.wallpaper },
+      onDone: (p) => {
+        applySetupProfile(p);
+        if (lockAfter) showLock();
+        else G.notify('Galaxy OS 26.12', G.setup.lock().done, 'galaxy');
+      }
+    });
+  }
+  G.openSetup = function () { launchSetup(false); };
+  /* Живой предпросмотр оформления из мастера: меняет G.state без сохранения в prefs. */
+  G.preview = function (p) {
+    if (!p) return;
+    if ((p.appearance === 'dark' || p.appearance === 'light' || p.appearance === 'auto') && G.state.theme !== p.appearance) {
+      G.state.theme = p.appearance; applyTheme(); renderMenus();
+    }
+    if (p.accent && p.accent !== G.state.accent && G.accents.some((a) => a.id === p.accent)) { G.state.accent = p.accent; applyAccent(); }
+    if (p.wallpaper && p.wallpaper !== G.state.wallpaper && G.wallpapers.some((w) => w.id === p.wallpaper)) { G.state.wallpaper = p.wallpaper; applyWallpaper(); }
+  };
   function powerOff() {
     closeAllOverlays();
     windows.slice().forEach((w) => closeWindow(w));
@@ -175,7 +245,12 @@
   function finishBoot() {
     el.boot.classList.add('leaving');
     el.desktop.classList.remove('hidden');
-    setTimeout(() => { el.boot.classList.add('hidden'); showLock(); }, 520);
+    setTimeout(() => {
+      el.boot.classList.add('hidden');
+      // Первое включение (профиль ещё не создан) — мастер настройки, иначе экран входа
+      if (G.setup && !G.setup.isDone()) launchSetup(true);
+      else showLock();
+    }, 520);
   }
   function runBoot() {
     startClock();
@@ -714,6 +789,7 @@
 
   /* ---------- Запуск ---------- */
   function init() {
+    syncProfile();
     el.bootLogo.innerHTML = icon('galaxy');
     el.mbLogo.innerHTML = icon('galaxy');
     el.ccBtn.innerHTML = icon('controlCenter');

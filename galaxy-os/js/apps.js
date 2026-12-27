@@ -347,8 +347,10 @@
     mount(ctx) {
       const root = ctx.root;
       root.classList.add('app', 'term');
+      const u = G.setup ? G.setup.user() : { username: 'galaxy', hostname: 'galaxy-os', fullName: 'Галактика', locale: 'ru-RU' };
+      const prompt = u.username + '@' + u.hostname + ' ~ %';
       root.innerHTML = '<div class="term-out" aria-live="polite"></div>' +
-        '<div class="term-input-row"><span class="term-prompt">galaxy@galaxy-os ~ %</span>' +
+        '<div class="term-input-row"><span class="term-prompt">' + esc(prompt) + '</span>' +
         '<input class="term-input" type="text" aria-label="Команда" autocomplete="off" autocapitalize="off" spellcheck="false"></div>';
       const out = root.querySelector('.term-out');
       const input = root.querySelector('.term-input');
@@ -358,7 +360,7 @@
       function print(text, cls) {
         const line = document.createElement('div');
         line.className = 'term-line' + (cls ? ' ' + cls : '');
-        if (cls === 'cmd') line.innerHTML = '<span class="term-user">galaxy@galaxy-os ~ %</span> ' + esc(text);
+        if (cls === 'cmd') line.innerHTML = '<span class="term-user">' + esc(prompt) + '</span> ' + esc(text);
         else line.textContent = text;
         out.appendChild(line);
         out.scrollTop = out.scrollHeight;
@@ -373,13 +375,13 @@
           print('  open <приложение> — открыть приложение (' + Object.keys(G.apps).join(', ') + ')');
           print('  theme dark|light  — сменить тему');
           print('  wall <обои>       — сменить обои (' + G.wallpapers.map((w) => w.id).join(', ') + ')');
-          print('  date, whoami, pwd, echo <текст>, uname');
+          print('  date, whoami, hostname, pwd, echo <текст>, uname');
           print('  clear             — очистить экран');
           print('  exit              — закрыть Терминал');
         },
         neofetch() {
-          print('        .-:::.         galaxy@galaxy-os');
-          print('     .::::::::.       ------------------');
+          print('        .-:::.         ' + u.username + '@' + u.hostname);
+          print('     .::::::::.       ' + '-'.repeat((u.username + '@' + u.hostname).length));
           print('    ::::::::::::      OS: Galaxy OS 26.12');
           print('   ::::::::::::::     Ядро: Galaxy Web');
           print('    ::::::::::::      Оболочка: gsh 26.12');
@@ -388,10 +390,11 @@
           print('                      Обои: ' + G.state.wallpaper);
         },
         ls() { print('welcome  guide  shortcuts  whatsnew'); },
-        pwd() { print('/home/galaxy'); },
-        whoami() { print('galaxy'); },
-        uname() { print('Galaxy OS 26.12 galaxy-web ' + 'x86_64'); },
-        date() { print(new Date().toLocaleString('ru-RU', { dateStyle: 'full', timeStyle: 'medium' })); },
+        pwd() { print('/home/' + u.username); },
+        whoami() { print(u.username); },
+        hostname() { print(u.hostname); },
+        uname() { print('Galaxy OS 26.12 ' + u.hostname + ' x86_64'); },
+        date() { print(new Date().toLocaleString(u.locale || 'ru-RU', { dateStyle: 'full', timeStyle: 'medium' })); },
         echo(args, rest) { print(rest); },
         theme(args) {
           if (args[0] === 'dark' || args[0] === 'light') { G.setPref('theme', args[0]); print('Тема: ' + args[0]); }
@@ -453,6 +456,7 @@
       const panes = [
         { id: 'appearance', name: 'Внешний вид', ico: 'display' },
         { id: 'sound', name: 'Звук и экран', ico: 'sound' },
+        { id: 'account', name: 'Учётная запись', ico: 'lock' },
         { id: 'about', name: 'Об устройстве', ico: 'info' }
       ];
       root.innerHTML = '<nav class="set-side" aria-label="Разделы настроек"></nav><section class="set-pane" aria-live="polite"></section>';
@@ -537,6 +541,25 @@
           const n = document.createElement('div'); n.className = 'set-note';
           n.textContent = 'Яркость затемняет рабочий стол полупрозрачным слоем.';
           pane.appendChild(n);
+        } else if (active === 'account') {
+          title.textContent = 'Учётная запись';
+          const u = G.setup ? G.setup.user() : {};
+          const card = document.createElement('div'); card.className = 'set-card';
+          const dl = document.createElement('dl'); dl.className = 'about-specs';
+          [['Полное имя', u.fullName], ['Имя пользователя', u.username], ['Имя компьютера', u.hostname],
+            ['Язык системы', u.language === 'en' ? 'English (US)' : 'Русский'], ['Пароль', u.password ? 'задан' : 'не задан']].forEach(([k, v]) => {
+            const r = document.createElement('div'); r.className = 'about-row';
+            r.innerHTML = '<dt>' + esc(k) + '</dt><dd>' + esc(v || '—') + '</dd>';
+            dl.appendChild(r);
+          });
+          card.appendChild(dl); pane.appendChild(card);
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'btn'; btn.textContent = 'Запустить мастер настройки заново';
+          btn.addEventListener('click', () => { if (G.openSetup) G.openSetup(); });
+          const wrap = document.createElement('div'); wrap.className = 'about-actions'; wrap.appendChild(btn); pane.appendChild(wrap);
+          const note = document.createElement('div'); note.className = 'set-note';
+          note.textContent = 'Мастер снова проведёт по шагам: язык и регион, сеть, учётная запись, оформление.';
+          pane.appendChild(note);
         } else {
           title.textContent = 'Об устройстве';
           pane.appendChild(title);
@@ -573,6 +596,7 @@
         '<div class="about-name">Galaxy OS</div><div class="about-sub">Версия 26.12 · 26 год, 12 месяц</div></div>' +
         '<dl class="about-specs">' +
         '<div class="about-row"><dt>Название</dt><dd>Galaxy OS 26.12</dd></div>' +
+        (G.user ? '<div class="about-row"><dt>Пользователь</dt><dd>' + esc(G.user.fullName + ' (' + G.user.username + ')') + '</dd></div>' : '') +
         '<div class="about-row"><dt>Основа</dt><dd>Веб-рабочий стол в духе macOS</dd></div>' +
         '<div class="about-row"><dt>Ядро</dt><dd>Galaxy Web</dd></div>' +
         '<div class="about-row"><dt>Оболочка</dt><dd>Galaxy Desktop Environment</dd></div>' +

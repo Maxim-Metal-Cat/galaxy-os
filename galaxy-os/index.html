@@ -8,6 +8,7 @@
   <title>Galaxy OS 26.12</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/setup.css">
 </head>
 <body>
 
@@ -26,14 +27,18 @@
       <div class="lock-time" id="lock-time"></div>
     </div>
     <form class="lock-card" id="lock-form" autocomplete="off">
-      <div class="lock-avatar" aria-hidden="true">Г</div>
-      <div class="lock-name">Галактика</div>
+      <div class="lock-avatar" id="lock-avatar" aria-hidden="true">Г</div>
+      <div class="lock-name" id="lock-name">Галактика</div>
       <label class="sr-only" for="lock-pass">Пароль</label>
       <input id="lock-pass" class="lock-input" type="password" placeholder="Введите пароль">
       <button class="lock-btn" type="submit">Войти</button>
-      <div class="lock-hint">Демо-режим: пароль не требуется — нажмите «Войти» или Enter</div>
+      <div class="lock-msg" id="lock-msg" role="alert"></div>
+      <div class="lock-hint" id="lock-hint">Демо-режим: пароль не требуется — нажмите «Войти» или Enter</div>
     </form>
   </div>
+
+  <!-- Мастер первоначальной настройки -->
+  <div id="setup" class="setup hidden" role="dialog" aria-modal="true" aria-label="Настройка Galaxy OS"></div>
 
   <!-- Экран выключения -->
   <div id="power-off" class="power-off hidden" aria-hidden="true">
@@ -85,6 +90,7 @@
 
   <script src="js/icons.js"></script>
   <script src="js/apps.js"></script>
+  <script src="js/setup.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

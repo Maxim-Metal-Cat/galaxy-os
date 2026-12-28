@@ -20,7 +20,7 @@
   в [`linux-kit/README.md`](linux-kit/README.md)).
 - **Загружаемый образ** `Galaxy-OS-26.12.1.iso` (326 МБ) собран из этих исходников
   и лежит в релизе: <https://github.com/Maxim-Metal-Cat/galaxy-os/releases/download/v26.12.1/Galaxy-OS-26.12.1.iso>
-  (зеркало: <https://gofile.io/d/ldKF78Ur>)
+  (зеркало: <https://gofile.io/d/JD6AXF5P>)
   MD5 `5d8ddf7689c842d63d696087de8b38d5`,
   SHA-256 `ce95b78547012dddee7f6f7aeaf8741375884a0c6c8d5800331f144e8669fedb`.
   Сам образ в репозиторий не входит.

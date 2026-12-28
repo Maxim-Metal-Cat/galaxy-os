@@ -417,6 +417,8 @@ html.js .app.reveal.in { transition: transform .25s ease, border-color .25s ease
 .dl-ic { width: 56px; height: 56px; filter: drop-shadow(0 10px 24px rgba(138, 92, 255, .5)); }
 .dl-size { font-size: 14px !important; color: var(--faint) !important; font-variant-numeric: tabular-nums; }
 .dl-note { font-size: 13.5px !important; color: var(--faint) !important; }
+.dl-note a { color: var(--blue); text-decoration: none; }
+.dl-note a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .gh-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: var(--text); text-decoration: none; transition: color .2s, background .2s, border-color .2s, transform .2s; }
 .gh-link span { display: block; width: 22px; height: 22px; }
 .gh-link svg { display: block; width: 22px; height: 22px; }

@@ -226,7 +226,7 @@
             '<div class="tr-re-looks">' +
               ['dark', 'light', 'auto'].map(function (l, i) {
                 return '<div class="tr-re-look' + (i === 0 ? ' is-sel' : '') + '" data-look="' + l + '"><div class="tr-re-lookscreen"></div>' +
-                  '<span dir="auto">' + esc(['temnoe', 'svetloe', 'avto'].map(tr)[i]) + '</span></div>';
+                  '<span dir="auto" data-t="' + ['temnoe', 'svetloe', 'avto'][i] + '"></span></div>';
               }).join('') +
             '</div>' +
             '<div class="tr-re-sh" data-t="aktsentnyy-tsvet" dir="auto"></div>' +
@@ -307,7 +307,7 @@
       '<div class="tr-re-lp is-off">' +
         '<div class="tr-re-lpgrid">' +
           LP_APPS.map(function (a) {
-            return '<div class="tr-re-lpt"><div class="tr-re-lpi">' + ic(a[0]) + '</div><div class="tr-re-lpn" dir="auto">' + esc(a[1] ? tr(a[1]) : a[2]) + '</div></div>';
+            return '<div class="tr-re-lpt"><div class="tr-re-lpi">' + ic(a[0]) + '</div><div class="tr-re-lpn" dir="auto"' + (a[1] ? ' data-t="' + a[1] + '"' : '') + '>' + (a[1] ? '' : esc(a[2])) + '</div></div>';
           }).join('') +
         '</div>' +
         '<div class="tr-re-lps is-off">' +

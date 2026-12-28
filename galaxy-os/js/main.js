@@ -643,7 +643,7 @@
       }
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'menu-item';
+      b.className = 'menu-item' + (it.accent ? ' menu-item-accent' : '');
       b.setAttribute('role', 'menuitem');
       if (it.disabled) b.disabled = true;
       const lab = document.createElement('span');
@@ -683,6 +683,16 @@
     btn.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
   }
+  const UPDATE_VERSION = '26.12.1';
+  function updateMenuItem() {
+    const cur = G.version ? G.version() : UPDATE_VERSION;
+    const available = cur !== UPDATE_VERSION;
+    return {
+      label: available ? 'Обновить до ' + UPDATE_VERSION + '…' : 'Обновление ПО…',
+      accent: available,
+      run: () => openApp('update')
+    };
+  }
   function galaxyMenu() {
     return [
       { label: 'Об этом Galaxy', run: () => openApp('about') },
@@ -692,6 +702,7 @@
       { sep: true },
       { label: 'Заблокировать экран', key: '⌃⌥L', run: () => lockScreen() },
       { label: 'Выключить…', run: () => powerOff() },
+      updateMenuItem(),
       { label: 'Перезагрузить…', run: () => window.location.reload() }
     ];
   }

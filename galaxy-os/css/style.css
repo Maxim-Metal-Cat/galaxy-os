@@ -368,6 +368,7 @@ html:not([data-theme="dark"]) .dock-item .dock-dot { background: #1d1d1f; }
   color: var(--text); text-align: left; white-space: nowrap;
 }
 .menu-item:hover:not(:disabled), .menu-item:focus-visible { background: var(--accent); color: #fff; }
+.menu-item-accent { font-weight: 600; }
 .menu-item:disabled { opacity: .45; cursor: default; }
 .menu-item .menu-key { font-size: 12px; opacity: .6; }
 .menu-item:hover:not(:disabled) .menu-key { opacity: .85; }

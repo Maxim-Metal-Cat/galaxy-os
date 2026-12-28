@@ -1,0 +1,73 @@
+#!/bin/sh
+# GalaxyOS Mobile 26.12 live session: udev -> dbus -> Xorg (vesa) -> chromium kiosk (mobile/tablet UI)
+export PATH=/usr/bin:/usr/sbin:/bin:/sbin
+export HOME=/root
+export LANG=C.UTF-8
+export XDG_RUNTIME_DIR=/run/user/0
+export DISPLAY=:0
+mkdir -p /run /tmp /var/tmp /var/log /var/lib/xkb /var/cache/fontconfig /root /dev/shm 2>/dev/null
+mount -t tmpfs -o size=32m,mode=0755 tmpfs /run 2>/dev/null
+mount -t tmpfs -o size=64m,mode=1777 tmpfs /tmp 2>/dev/null
+mount -t tmpfs -o size=64m,mode=1777 tmpfs /dev/shm 2>/dev/null
+mount -t tmpfs -o size=64m tmpfs /var/cache/fontconfig 2>/dev/null
+mount -t tmpfs -o size=64m tmpfs /var/lib/xkb 2>/dev/null
+mount -t tmpfs -o size=64m,mode=0755 tmpfs /var/tmp 2>/dev/null
+mount -t tmpfs -o size=32m,mode=0755 tmpfs /var/log 2>/dev/null
+mount -t tmpfs -o size=512m,mode=0700 tmpfs /root 2>/dev/null
+mkdir -p /run/user/0 /run/dbus /run/udev /tmp/.X11-unix /var/log 2>/dev/null
+chmod 1777 /tmp /tmp/.X11-unix /dev/shm /var/tmp /run/user/0 2>/dev/null
+hostname galaxy-mobile 2>/dev/null
+echo "GALAXY-MOBILE: session start" > /dev/ttyS0
+ip link set lo up 2>/dev/null || ifconfig lo up 2>/dev/null
+
+if [ -x /usr/sbin/udevd ]; then /usr/sbin/udevd --daemon 2>/dev/null; else /sbin/udevd --daemon 2>/dev/null; fi
+UDEVADM=$(command -v udevadm)
+[ -n "$UDEVADM" ] && { "$UDEVADM" trigger 2>/dev/null; "$UDEVADM" settle --timeout=5 2>/dev/null; }
+
+if [ -x /usr/bin/dbus-daemon ]; then
+  /usr/bin/dbus-daemon --system --fork --nopidfile 2>/dev/null
+fi
+
+# local web server for GalaxyOS Mobile
+/usr/libexec/galaxy/busybox httpd -p 127.0.0.1:8789 -h /opt/galaxy-mobile 2>/tmp/httpd.err
+sleep 1
+if /usr/libexec/galaxy/busybox wget -q -O /tmp/probe.html http://127.0.0.1:8789/index.html 2>/dev/null; then echo "GALAXY-MOBILE: httpd ok $(wc -c < /tmp/probe.html) bytes" > /dev/ttyS0; else echo "GALAXY-MOBILE: httpd probe FAILED: $(cat /tmp/httpd.err 2>/dev/null)" > /dev/ttyS0; fi
+
+# X server with the VESA driver (works on BIOS-boot VMs and generic PCs)
+/usr/bin/Xorg :0 vt7 -nolisten tcp -noreset -config /etc/X11/xorg.conf -logfile /var/log/galaxy-xorg.log 2>/tmp/xorg.err &
+i=0
+while [ $i -lt 30 ]; do
+  [ -e /tmp/.X11-unix/X0 ] && break
+  sleep 1; i=$((i+1))
+done
+echo "GALAXY-MOBILE: X ready after ${i}s" > /dev/ttyS0
+if [ ! -e /tmp/.X11-unix/X0 ]; then
+  echo "GalaxyOS Mobile: X server did not start; see /var/log/galaxy-xorg.log" > /dev/tty1 2>/dev/null
+  exec /bin/sh
+fi
+
+SIZE=1280x800
+for i in 1 2 3 4 5; do
+  VS=$(grep -o 'Virtual size is [0-9]*x[0-9]*' /var/log/galaxy-xorg.log 2>/dev/null | tail -1 | sed 's/.* is //')
+  [ -n "$VS" ] && { SIZE=$VS; break; }
+  sleep 1
+done
+echo "GALAXY-MOBILE: screen $SIZE" > /dev/ttyS0
+if [ -x /usr/bin/openbox ]; then
+  /usr/bin/openbox 2>/tmp/openbox.err &
+  sleep 1
+  echo "GALAXY-MOBILE: openbox started" > /dev/ttyS0
+fi
+echo "GALAXY-MOBILE: starting chromium" > /dev/ttyS0
+while true; do
+  /usr/bin/chromium \
+    --no-sandbox --disable-gpu --disable-dev-shm-usage \
+    --kiosk --app=http://127.0.0.1:8789/ --window-position=0,0 --window-size=${SIZE%x*},${SIZE#*x} \
+    --user-data-dir=/root/.config/galaxy-mobile-browser \
+    --no-first-run --no-default-browser-check \
+    --disable-features=Translate --password-store=basic \
+    --autoplay-policy=no-user-gesture-required \
+    --overscroll-history-navigation=0 \
+    --lang=ru --force-device-scale-factor=1 2>>/var/log/galaxy-chromium.log
+  sleep 2
+done

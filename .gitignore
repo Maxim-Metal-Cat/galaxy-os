@@ -8,3 +8,8 @@ Thumbs.db
 node_modules/
 .env
 __pycache__/
+
+# GalaxyOS Mobile: промежуточные файлы сборок (готовый APK хранится в build/)
+galaxy-mobile/build/*
+!galaxy-mobile/build/GalaxyOS-Mobile-26.12.apk
+galaxy-mobile/android/assets/

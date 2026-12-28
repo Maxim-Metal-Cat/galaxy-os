@@ -57,6 +57,7 @@ if [ "$MODE" = uninstall ]; then
   log "Удаляем Galaxy OS"
   run rm -rf "$DEST_ROOT"
   run rm -f "$UNIT" "$AUTOSTART_DIR/galaxy-os-kiosk.desktop" /usr/share/applications/galaxy-os.desktop
+  run rm -f /etc/chromium/policies/managed/galaxy.json
   if [ -f "$OS_RELEASE_BAK" ]; then run mv -f "$OS_RELEASE_BAK" /etc/os-release; fi
   if [ -f "$GREETER" ] && grep -q '^# galaxy-os' "$GREETER" 2>/dev/null; then
     run_sh "sed -i '/^# galaxy-os/d' '$GREETER'"
@@ -87,6 +88,11 @@ run chmod -R a+rX "$DEST_ROOT"
 
 log "Ставим запускалку $UNIT"
 run install -m 0755 "$HERE/galaxy-session.sh" "$UNIT"
+
+log "Отключаем в Chromium окно «Сохранить пароль?»"
+run mkdir -p /etc/chromium/policies/managed
+run_sh "printf '%s\n' '{\"PasswordManagerEnabled\": false, \"AutofillCreditCardEnabled\": false}' > /etc/chromium/policies/managed/galaxy.json"
+run chmod 644 /etc/chromium/policies/managed/galaxy.json
 
 log "Создаём пункт меню и автозапуск"
 run_sh "cat > /usr/share/applications/galaxy-os.desktop <<'EOF'

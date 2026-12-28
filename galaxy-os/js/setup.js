@@ -123,7 +123,7 @@
       kbNames: { ru: 'Русская — английская', en: 'Английская', de: 'Немецкая', fr: 'Французская', es: 'Испанская' },
       wifiTitle: 'Подключение к сети Wi-Fi',
       wifiNone: 'Сети не найдены',
-      wifiNote: 'Этот образ Galaxy OS 26.12.1 работает без сети: Wi-Fi и интернет в нём недоступны. Можно продолжить настройку без подключения.',
+      wifiNote: 'Wi-Fi в этом образе недоступен. Проводное подключение (Ethernet) в VMware/VirtualBox включается автоматически по DHCP — добавьте сетевой адаптер в настройках виртуальной машины. Можно продолжить настройку без сети.',
       wifiNext: 'Продолжить без сети',
       privTitle: 'Конфиденциальность и данные',
       privItems: [
@@ -161,7 +161,7 @@
       kbNames: { ru: 'Russian — English', en: 'English', de: 'German', fr: 'French', es: 'Spanish' },
       wifiTitle: 'Wi-Fi network',
       wifiNone: 'No networks found',
-      wifiNote: 'This Galaxy OS 26.12.1 image runs offline: Wi-Fi and the internet are not available. You can continue setup without a network.',
+      wifiNote: 'Wi-Fi is not available in this image. Wired Ethernet (VMware/VirtualBox NAT) connects automatically via DHCP — add a network adapter in the virtual machine settings. You can continue setup without a network.',
       wifiNext: 'Continue Without Network',
       privTitle: 'Privacy & Data',
       privItems: [

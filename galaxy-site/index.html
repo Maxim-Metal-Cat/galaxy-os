@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#06050f">
-  <meta name="description" content="Galaxy OS 26.12 — операционная система в духе macOS: мастер первого запуска, экран входа, 8 приложений, тёмное и светлое оформление и загрузочный образ ISO.">
-  <title>Galaxy OS 26.12 — операционная система, в которой всё на своём месте</title>
+  <meta name="description" content="Galaxy OS 26.12 — операционная система в духе macOS: мастер первого запуска, экран входа, 8 приложений, тёмное и светлое оформление и загрузочный образ ISO." data-i18n-content="galaxy-os-2612-operatsionnay-2">
+  <title data-i18n="galaxy-os-2612-operatsionnay">Galaxy OS 26.12 — операционная система, в которой всё на своём месте</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <script>
@@ -25,7 +25,7 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">Перейти к содержимому</a>
+  <a class="skip" href="#main" data-i18n="pereyti-k-soderzhimomu">Перейти к содержимому</a>
   <div class="boot" aria-hidden="true">
     <div class="boot-in">
       <span class="boot-logo" data-icon="galaxy"></span>
@@ -36,18 +36,19 @@
 
   <header class="nav" id="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="#top" aria-label="Galaxy OS 26.12 — наверх">
+      <a class="brand" href="#top" aria-label="Galaxy OS 26.12 — наверх" data-i18n-aria-label="galaxy-os-2612-naverh">
         <span class="brand-mark" data-icon="galaxy"></span>
         <span class="brand-name">Galaxy OS <b>26.12</b></span>
       </a>
-      <nav class="nav-links" aria-label="Разделы страницы">
-        <a class="nav-wide" href="#tour">Демонстрация</a>
-        <a href="#first-run">Первый запуск</a>
-        <a href="#look">Оформление</a>
-        <a href="#apps">Приложения</a>
-        <a href="#download">Скачать</a>
+      <nav class="nav-links" aria-label="Разделы страницы" data-i18n-aria-label="razdely-stranitsy">
+        <a class="nav-wide" href="#tour" data-i18n="demonstratsiya">Демонстрация</a>
+        <a href="#first-run" data-i18n="pervyy-zapusk">Первый запуск</a>
+        <a href="#look" data-i18n="oformlenie">Оформление</a>
+        <a href="#apps" data-i18n="prilozheniya">Приложения</a>
+        <a href="#download" data-i18n="skachat">Скачать</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="../galaxy-os/index.html">Открыть демо</a>
+      <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="dialog" aria-controls="lang-modal" aria-expanded="false" aria-label="Язык сайта" data-i18n-aria-label="yazyk-sayta" title="Язык сайта" data-i18n-title="yazyk-sayta"><span data-icon="globe" aria-hidden="true"></span><span class="lang-code" id="lang-code">RU</span></button>
+      <a class="btn btn-primary btn-sm" href="../galaxy-os/index.html" data-i18n="otkryt-demo">Открыть демо</a>
     </div>
   </header>
 
@@ -57,19 +58,19 @@
       <canvas class="hero-stars" id="stars" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-in">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Версия 26.12 · 26 год, 12 месяц</p>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="versiya-2612-26-god-12-mesya">Версия 26.12 · 26 год, 12 месяц</span></p>
         <h1 class="hero-title">Galaxy&nbsp;OS <span class="grad">26.12</span></h1>
-        <p class="hero-lead">Операционная система, в которой всё на своём месте.
+        <p class="hero-lead" data-i18n="operatsionnaya-sistema-v-kot">Операционная система, в которой всё на своём месте.
           Первый запуск — как на новом Mac: мастер настройки, учётная запись, экран входа.
           А дальше — рабочий стол, док, окна и восемь приложений.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="#download">Скачать образ</a>
-          <a class="btn btn-ghost btn-lg" href="../galaxy-os/index.html">Попробовать в браузере</a>
+          <a class="btn btn-primary btn-lg" href="#download" data-i18n="skachat-obraz">Скачать образ</a>
+          <a class="btn btn-ghost btn-lg" href="../galaxy-os/index.html" data-i18n="poprobovat-v-brauzere">Попробовать в браузере</a>
         </div>
         <ul class="hero-meta">
-          <li>Загрузочный образ 326 МБ</li>
-          <li>Работает без интернета</li>
-          <li>Клавиатура и мышь</li>
+          <li data-i18n="zagruzochnyy-obraz-326-mb">Загрузочный образ 326 МБ</li>
+          <li data-i18n="rabotaet-bez-interneta">Работает без интернета</li>
+          <li data-i18n="klaviatura-i-mysh">Клавиатура и мышь</li>
         </ul>
       </div>
 
@@ -79,11 +80,11 @@
             <div class="mock-menu">
               <span class="mock-logo" data-icon="galaxy"></span>
               <span class="mock-app">Finder</span>
-              <span class="mock-menu-items"><i>Файл</i><i>Правка</i><i>Вид</i><i>Переход</i></span>
+              <span class="mock-menu-items"><i data-i18n="fayl">Файл</i><i data-i18n="pravka">Правка</i><i data-i18n="vid">Вид</i><i data-i18n="perehod">Переход</i></span>
               <span class="mock-spacer"></span>
               <span class="mock-status" data-icon="wifi"></span>
               <span class="mock-battery"><span class="mock-bat-ic" data-icon="battery"></span>100 %</span>
-              <span class="mock-clock">вс, 27 дек · 20:29</span>
+              <span class="mock-clock" data-i18n="vs-27-dek-2029">вс, 27 дек · 20:29</span>
             </div>
 
             <div class="mock-win mock-finder">
@@ -96,10 +97,10 @@
                   <span class="mock-side-on"></span><span></span><span></span><span></span><span></span>
                 </div>
                 <div class="mock-files">
-                  <div class="mock-file"><span data-icon="folder"></span><em>Документы</em></div>
-                  <div class="mock-file"><span data-icon="folder"></span><em>Картинки</em></div>
-                  <div class="mock-file"><span data-icon="folder"></span><em>Загрузки</em></div>
-                  <div class="mock-file"><span data-icon="file"></span><em>Заметки.txt</em></div>
+                  <div class="mock-file"><span data-icon="folder"></span><em data-i18n="dokumenty">Документы</em></div>
+                  <div class="mock-file"><span data-icon="folder"></span><em data-i18n="kartinki">Картинки</em></div>
+                  <div class="mock-file"><span data-icon="folder"></span><em data-i18n="zagruzki">Загрузки</em></div>
+                  <div class="mock-file"><span data-icon="file"></span><em data-i18n="zametkitxt">Заметки.txt</em></div>
                 </div>
               </div>
             </div>
@@ -107,14 +108,14 @@
             <div class="mock-win mock-term">
               <div class="mock-title">
                 <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
-                <span class="mock-title-txt">Терминал</span>
+                <span class="mock-title-txt" data-i18n="terminal">Терминал</span>
               </div>
               <div class="mock-term-body" id="mock-term">
                 <div class="mt-line"><b>alex@alex-galaxy ~ %</b> <span id="mt-cmd"></span></div>
                 <div class="mt-out" id="mt-out">
                   <span><i>Galaxy OS</i> 26.12</span>
-                  <span>Версия: 26.12</span>
-                  <span>Приложения: 8 · Обои: 5</span>
+                  <span data-i18n="versiya-2612">Версия: 26.12</span>
+                  <span data-i18n="prilozheniya-8-oboi-5">Приложения: 8 · Обои: 5</span>
                 </div>
                 <div class="mt-line mt-cursor"><b>alex@alex-galaxy ~ %</b> <span class="mt-caret"></span></div>
               </div>
@@ -122,7 +123,7 @@
 
             <div class="mock-toast">
               <span class="mock-toast-ic" data-icon="galaxy"></span>
-              <div><b>Galaxy OS 26.12</b><span>Добро пожаловать, Алекс</span></div>
+              <div><b>Galaxy OS 26.12</b><span data-i18n="dobro-pozhalovat-aleks">Добро пожаловать, Алекс</span></div>
             </div>
 
             <div class="mock-dock">
@@ -143,8 +144,8 @@
     <!-- ================= Бегущая строка ================= -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Мастер первого запуска</span><i>✦</i><span>Экран входа с паролем</span><i>✦</i><span>Пункт управления</span><i>✦</i><span>Launchpad</span><i>✦</i><span>8 приложений</span><i>✦</i><span>5 обоев</span><i>✦</i><span>Тёмная и светлая тема</span><i>✦</i>
-        <span>Мастер первого запуска</span><i>✦</i><span>Экран входа с паролем</span><i>✦</i><span>Пункт управления</span><i>✦</i><span>Launchpad</span><i>✦</i><span>8 приложений</span><i>✦</i><span>5 обоев</span><i>✦</i><span>Тёмная и светлая тема</span><i>✦</i>
+        <span data-i18n="master-pervogo-zapuska">Мастер первого запуска</span><i>✦</i><span data-i18n="ekran-vhoda-s-parolem">Экран входа с паролем</span><i>✦</i><span data-i18n="punkt-upravleniya">Пункт управления</span><i>✦</i><span>Launchpad</span><i>✦</i><span data-i18n="8-prilozheniy">8 приложений</span><i>✦</i><span data-i18n="5-oboev">5 обоев</span><i>✦</i><span data-i18n="temnaya-i-svetlaya-tema">Тёмная и светлая тема</span><i>✦</i>
+        <span data-i18n="master-pervogo-zapuska">Мастер первого запуска</span><i>✦</i><span data-i18n="ekran-vhoda-s-parolem">Экран входа с паролем</span><i>✦</i><span data-i18n="punkt-upravleniya">Пункт управления</span><i>✦</i><span>Launchpad</span><i>✦</i><span data-i18n="8-prilozheniy">8 приложений</span><i>✦</i><span data-i18n="5-oboev">5 обоев</span><i>✦</i><span data-i18n="temnaya-i-svetlaya-tema">Тёмная и светлая тема</span><i>✦</i>
       </div>
     </div>
 
@@ -152,9 +153,9 @@
     <section class="sec sec-alt tour-sec" id="tour">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="kicker">Демонстрация</p>
-          <h2 class="h2">Тур по системе: от загрузки до рабочего стола</h2>
-          <p class="lead">Шесть коротких сцен показывают, как Galaxy OS выглядит в работе. Демонстрация идёт
+          <p class="kicker" data-i18n="demonstratsiya">Демонстрация</p>
+          <h2 class="h2" data-i18n="tur-po-sisteme-ot-zagruzki-d">Тур по системе: от загрузки до рабочего стола</h2>
+          <p class="lead" data-i18n="shest-korotkih-stsen-pokazyv">Шесть коротких сцен показывают, как Galaxy OS выглядит в работе. Демонстрация идёт
             сама — её можно поставить на паузу или выбрать любую главу.</p>
         </div>
 
@@ -172,8 +173,8 @@
 
               <div class="tour-scene t-login">
                 <div class="tour-user">
-                  <span class="tour-ava">А</span>
-                  <b>Алекс</b>
+                  <span class="tour-ava" data-i18n="a">А</span>
+                  <b data-i18n="aleks">Алекс</b>
                   <div class="tour-pass">
                     <span class="tour-dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></span>
                     <span class="tour-go" data-icon="lock"></span>
@@ -186,11 +187,11 @@
                 <div class="tour-menu">
                   <span class="tour-m-logo" data-icon="galaxy"></span>
                   <b>Finder</b>
-                  <span class="tour-m-items"><i>Файл</i><i>Правка</i><i>Вид</i><i>Переход</i></span>
+                  <span class="tour-m-items"><i data-i18n="fayl">Файл</i><i data-i18n="pravka">Правка</i><i data-i18n="vid">Вид</i><i data-i18n="perehod">Переход</i></span>
                   <span class="tour-m-sp"></span>
                   <span class="tour-m-ic" data-icon="wifi"></span>
                   <span class="tour-m-bat"><span class="tour-m-bat-ic" data-icon="battery"></span>100 %</span>
-                  <span class="tour-m-clock">вс, 27 дек · 20:29</span>
+                  <span class="tour-m-clock" data-i18n="vs-27-dek-2029">вс, 27 дек · 20:29</span>
                 </div>
 
                 <div class="tour-win t-finder">
@@ -201,10 +202,10 @@
                   <div class="tour-finder">
                     <div class="tour-fbar"><i class="on"></i><i></i><i></i><i></i></div>
                     <div class="tour-files">
-                      <div class="tour-file"><span data-icon="folder"></span><em>Документы</em></div>
-                      <div class="tour-file"><span data-icon="folder"></span><em>Картинки</em></div>
-                      <div class="tour-file"><span data-icon="folder"></span><em>Загрузки</em></div>
-                      <div class="tour-file"><span data-icon="file"></span><em>Заметки.txt</em></div>
+                      <div class="tour-file"><span data-icon="folder"></span><em data-i18n="dokumenty">Документы</em></div>
+                      <div class="tour-file"><span data-icon="folder"></span><em data-i18n="kartinki">Картинки</em></div>
+                      <div class="tour-file"><span data-icon="folder"></span><em data-i18n="zagruzki">Загрузки</em></div>
+                      <div class="tour-file"><span data-icon="file"></span><em data-i18n="zametkitxt">Заметки.txt</em></div>
                     </div>
                   </div>
                 </div>
@@ -212,14 +213,14 @@
                 <div class="tour-win t-term">
                   <div class="tour-win-bar">
                     <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
-                    <span class="tour-win-name">Терминал</span>
+                    <span class="tour-win-name" data-i18n="terminal">Терминал</span>
                   </div>
                   <div class="tour-term">
                     <div class="tour-term-line"><b>alex@alex-galaxy ~ %</b> <span class="tt-cmd">neofetch</span></div>
                     <div class="tt-out">
                       <span><i>Galaxy OS</i> 26.12</span>
-                      <span>Версия: 26.12</span>
-                      <span>Приложения: 8 · Обои: 5</span>
+                      <span data-i18n="versiya-2612">Версия: 26.12</span>
+                      <span data-i18n="prilozheniya-8-oboi-5">Приложения: 8 · Обои: 5</span>
                     </div>
                   </div>
                 </div>
@@ -227,12 +228,12 @@
                 <div class="tour-win t-settings">
                   <div class="tour-win-bar">
                     <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
-                    <span class="tour-win-name">Настройки — Внешний вид</span>
+                    <span class="tour-win-name" data-i18n="nastroyki-vneshniy-vid">Настройки — Внешний вид</span>
                   </div>
                   <div class="tour-set">
-                    <span class="tour-set-label">Тема</span>
-                    <div class="tour-seg"><i class="on">Светлое</i><i>Тёмное</i></div>
-                    <span class="tour-set-label">Обои</span>
+                    <span class="tour-set-label" data-i18n="tema">Тема</span>
+                    <div class="tour-seg"><i class="on" data-i18n="svetloe">Светлое</i><i data-i18n="temnoe">Тёмное</i></div>
+                    <span class="tour-set-label" data-i18n="oboi">Обои</span>
                     <div class="tour-walls">
                       <i style="background-image:url(assets/wallpapers/galaxy.svg)"></i>
                       <i style="background-image:url(assets/wallpapers/aurora.svg)"></i>
@@ -254,18 +255,18 @@
           </div>
 
           <div class="tour-side">
-            <ol class="tour-steps" aria-label="Главы демонстрации">
-              <li><button type="button" class="tour-step" data-scene="boot" data-dur="3000"><span class="tour-num">01</span><span class="tour-txt"><b>Загрузка</b><em>Логотип и полоса — как при включении ОС</em></span><span class="tour-step-bar"><i></i></span></button></li>
-              <li><button type="button" class="tour-step" data-scene="login" data-dur="4400"><span class="tour-num">02</span><span class="tour-txt"><b>Вход</b><em>Учётная запись и пароль под точками</em></span><span class="tour-step-bar"><i></i></span></button></li>
-              <li><button type="button" class="tour-step on" data-scene="desktop" data-dur="4200" aria-current="step"><span class="tour-num">03</span><span class="tour-txt"><b>Рабочий стол</b><em>Меню-бар, обои и док с приложениями</em></span><span class="tour-step-bar"><i></i></span></button></li>
-              <li><button type="button" class="tour-step" data-scene="finder" data-dur="4400"><span class="tour-num">04</span><span class="tour-txt"><b>Finder</b><em>Окно папок и файлов открывается сразу</em></span><span class="tour-step-bar"><i></i></span></button></li>
-              <li><button type="button" class="tour-step" data-scene="term" data-dur="5400"><span class="tour-num">05</span><span class="tour-txt"><b>Терминал</b><em>Команда neofetch рассказывает о системе</em></span><span class="tour-step-bar"><i></i></span></button></li>
-              <li><button type="button" class="tour-step" data-scene="theme" data-dur="5400"><span class="tour-num">06</span><span class="tour-txt"><b>Оформление</b><em>Светлая тема и обои «Графит» — одним переключателем</em></span><span class="tour-step-bar"><i></i></span></button></li>
+            <ol class="tour-steps" aria-label="Главы демонстрации" data-i18n-aria-label="glavy-demonstratsii">
+              <li><button type="button" class="tour-step" data-scene="boot" data-dur="3000"><span class="tour-num">01</span><span class="tour-txt"><b data-i18n="zagruzka">Загрузка</b><em data-i18n="logotip-i-polosa-kak-pri-vkl">Логотип и полоса — как при включении ОС</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step" data-scene="login" data-dur="4400"><span class="tour-num">02</span><span class="tour-txt"><b data-i18n="vhod">Вход</b><em data-i18n="uchetnaya-zapis-i-parol-pod">Учётная запись и пароль под точками</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step on" data-scene="desktop" data-dur="4200" aria-current="step"><span class="tour-num">03</span><span class="tour-txt"><b data-i18n="rabochiy-stol">Рабочий стол</b><em data-i18n="menyubar-oboi-i-dok-s-priloz">Меню-бар, обои и док с приложениями</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step" data-scene="finder" data-dur="4400"><span class="tour-num">04</span><span class="tour-txt"><b>Finder</b><em data-i18n="okno-papok-i-faylov-otkryvae">Окно папок и файлов открывается сразу</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step" data-scene="term" data-dur="5400"><span class="tour-num">05</span><span class="tour-txt"><b data-i18n="terminal">Терминал</b><em data-i18n="komanda-neofetch-rasskazyvae">Команда neofetch рассказывает о системе</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step" data-scene="theme" data-dur="5400"><span class="tour-num">06</span><span class="tour-txt"><b data-i18n="oformlenie">Оформление</b><em data-i18n="svetlaya-tema-i-oboi-grafit">Светлая тема и обои «Графит» — одним переключателем</em></span><span class="tour-step-bar"><i></i></span></button></li>
             </ol>
             <div class="wiz-controls tour-controls">
-              <button class="wiz-nav" id="tour-prev" type="button" aria-label="Предыдущая глава">←</button>
-              <button class="wiz-pause" id="tour-play" type="button" aria-pressed="false">Пауза</button>
-              <button class="wiz-nav" id="tour-next" type="button" aria-label="Следующая глава">→</button>
+              <button class="wiz-nav" id="tour-prev" type="button" aria-label="Предыдущая глава" data-i18n-aria-label="predyduschaya-glava">←</button>
+              <button class="wiz-pause" id="tour-play" type="button" aria-pressed="false" data-i18n="pauza">Пауза</button>
+              <button class="wiz-nav" id="tour-next" type="button" aria-label="Следующая глава" data-i18n-aria-label="sleduyuschaya-glava">→</button>
             </div>
           </div>
         </div>
@@ -276,17 +277,17 @@
     <section class="sec" id="first-run">
       <div class="wrap split">
         <div class="split-text reveal">
-          <p class="kicker">Первый запуск</p>
-          <h2 class="h2">Как на новом Mac —<br>только Galaxy OS</h2>
-          <p class="lead">Включили впервые — и вместо пустого рабочего стола вас встречает
+          <p class="kicker" data-i18n="pervyy-zapusk">Первый запуск</p>
+          <h2 class="h2"><span data-i18n="kak-na-novom-mac">Как на новом Mac —</span><br><span data-i18n="tolko-galaxy-os">только Galaxy OS</span></h2>
+          <p class="lead" data-i18n="vklyuchili-vpervye-i-vmesto">Включили впервые — и вместо пустого рабочего стола вас встречает
             мастер настройки. Он спросит главное и быстро приведёт к рабочему столу.</p>
           <ol class="steps">
-            <li><b>Язык и регион.</b> Русский или English, страна и раскладка клавиатуры.</li>
-            <li><b>Сеть и приватность.</b> Wi‑Fi (в образе без сети — просто «Продолжить») и что делится с разработчиками.</li>
-            <li><b>Galaxy ID.</b> Можно пропустить — система работает и без него.</li>
-            <li><b>Условия и учётная запись.</b> Имя, логин, пароль и подсказка к нему.</li>
-            <li><b>Оформление.</b> Тема, акцент и обои — с живым предпросмотром.</li>
-            <li><b>Готово.</b> «Начинаем работу…» — и экран входа уже с вашим именем.</li>
+            <li><b data-i18n="yazyk-i-region">Язык и регион.</b><span data-i18n="russkiy-ili-english-strana-i"> Русский или English, страна и раскладка клавиатуры.</span></li>
+            <li><b data-i18n="set-i-privatnost">Сеть и приватность.</b><span data-i18n="wifi-v-obraze-bez-seti-prost"> Wi‑Fi (в образе без сети — просто «Продолжить») и что делится с разработчиками.</span></li>
+            <li><b>Galaxy ID.</b><span data-i18n="mozhno-propustit-sistema-rab"> Можно пропустить — система работает и без него.</span></li>
+            <li><b data-i18n="usloviya-i-uchetnaya-zapis">Условия и учётная запись.</b><span data-i18n="imya-login-parol-i-podskazka"> Имя, логин, пароль и подсказка к нему.</span></li>
+            <li><b data-i18n="oformlenie-2">Оформление.</b><span data-i18n="tema-aktsent-i-oboi-s-zhivym"> Тема, акцент и обои — с живым предпросмотром.</span></li>
+            <li><b data-i18n="gotovo">Готово.</b><span data-i18n="nachinaem-rabotu-i-ekran-vho"> «Начинаем работу…» — и экран входа уже с вашим именем.</span></li>
           </ol>
         </div>
 
@@ -297,10 +298,10 @@
               <div class="wiz-body" id="wiz-body"></div>
             </div>
             <div class="wiz-controls">
-              <button class="wiz-nav" id="wiz-prev" type="button" aria-label="Предыдущий шаг">←</button>
+              <button class="wiz-nav" id="wiz-prev" type="button" aria-label="Предыдущий шаг" data-i18n-aria-label="predyduschiy-shag">←</button>
               <div class="wiz-dots" id="wiz-dots" aria-hidden="true"></div>
-              <button class="wiz-pause" id="wiz-pause" type="button" aria-pressed="false">Пауза</button>
-              <button class="wiz-nav" id="wiz-next" type="button" aria-label="Следующий шаг">→</button>
+              <button class="wiz-pause" id="wiz-pause" type="button" aria-pressed="false" data-i18n="pauza">Пауза</button>
+              <button class="wiz-nav" id="wiz-next" type="button" aria-label="Следующий шаг" data-i18n-aria-label="sleduyuschiy-shag">→</button>
             </div>
           </div>
         </div>
@@ -311,28 +312,28 @@
     <section class="sec sec-alt" id="look">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="kicker">Оформление</p>
-          <h2 class="h2">Тема, акцент и обои — в один клик</h2>
-          <p class="lead">Светлая или тёмная тема, шесть акцентных цветов и пять обоев.
+          <p class="kicker" data-i18n="oformlenie">Оформление</p>
+          <h2 class="h2" data-i18n="tema-aktsent-i-oboi-v-odin-k">Тема, акцент и обои — в один клик</h2>
+          <p class="lead" data-i18n="svetlaya-ili-temnaya-tema-sh">Светлая или тёмная тема, шесть акцентных цветов и пять обоев.
             Всё меняется сразу и запоминается после перезагрузки. Попробуйте прямо здесь.</p>
         </div>
 
         <div class="look reveal" id="look-demo">
           <div class="look-panel">
             <div class="look-group">
-              <span class="look-label" id="lbl-theme">Тема</span>
+              <span class="look-label" id="lbl-theme" data-i18n="tema">Тема</span>
               <div class="seg" role="group" aria-labelledby="lbl-theme">
-                <button type="button" class="seg-btn" data-theme="light">Светлое</button>
-                <button type="button" class="seg-btn is-on" data-theme="dark">Тёмное</button>
-                <button type="button" class="seg-btn" data-theme="auto">Авто</button>
+                <button type="button" class="seg-btn" data-theme="light" data-i18n="svetloe">Светлое</button>
+                <button type="button" class="seg-btn is-on" data-theme="dark" data-i18n="temnoe">Тёмное</button>
+                <button type="button" class="seg-btn" data-theme="auto" data-i18n="avto">Авто</button>
               </div>
             </div>
             <div class="look-group">
-              <span class="look-label" id="lbl-accent">Акцентный цвет</span>
+              <span class="look-label" id="lbl-accent" data-i18n="aktsentnyy-tsvet">Акцентный цвет</span>
               <div class="swatches" id="look-accents" role="group" aria-labelledby="lbl-accent"></div>
             </div>
             <div class="look-group">
-              <span class="look-label" id="lbl-wall">Обои</span>
+              <span class="look-label" id="lbl-wall" data-i18n="oboi">Обои</span>
               <div class="walls" id="look-walls" role="group" aria-labelledby="lbl-wall"></div>
             </div>
           </div>
@@ -341,15 +342,15 @@
             <div class="lp-wall"></div>
             <div class="lp-menu">
               <span class="lp-logo" data-icon="galaxy"></span>
-              <span class="lp-app">Настройки</span>
+              <span class="lp-app" data-i18n="nastroyki">Настройки</span>
               <span class="lp-sp"></span>
               <span class="lp-ic" data-icon="wifi"></span>
-              <span class="lp-clock">вс, 27 дек · 20:29</span>
+              <span class="lp-clock" data-i18n="vs-27-dek-2029">вс, 27 дек · 20:29</span>
             </div>
             <div class="lp-win">
               <div class="lp-win-title">
                 <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
-                <span class="lp-win-name">Внешний вид</span>
+                <span class="lp-win-name" data-i18n="vneshniy-vid">Внешний вид</span>
               </div>
               <div class="lp-win-body">
                 <span class="lp-row lp-row-on"></span>
@@ -374,20 +375,20 @@
     <section class="sec" id="apps">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="kicker">Приложения</p>
-          <h2 class="h2">Восемь приложений и Launchpad</h2>
-          <p class="lead">Окна перетаскиваются, сворачиваются и разворачиваются. На телефоне
+          <p class="kicker" data-i18n="prilozheniya">Приложения</p>
+          <h2 class="h2" data-i18n="vosem-prilozheniy-i-launchpa">Восемь приложений и Launchpad</h2>
+          <p class="lead" data-i18n="okna-peretaskivayutsya-svora">Окна перетаскиваются, сворачиваются и разворачиваются. На телефоне
             каждое окно открывается во весь экран, кнопки — не меньше 44&nbsp;px.</p>
         </div>
         <ul class="apps" id="apps-grid">
-          <li class="app reveal"><span class="app-ic" data-icon="finder"></span><div><b>Finder</b><p>Папки, документы и недавние файлы.</p></div></li>
-          <li class="app reveal"><span class="app-ic" data-icon="launchpad"></span><div><b>Launchpad</b><p>Все приложения на одном экране, с поиском.</p></div></li>
-          <li class="app reveal"><span class="app-ic" data-icon="calendar"></span><div><b>Календарь</b><p>Месяц целиком, сегодня выделено.</p></div></li>
-          <li class="app reveal"><span class="app-ic" data-icon="notes"></span><div><b>Заметки</b><p>Быстрые записи, которые сохраняются сами.</p></div></li>
-          <li class="app reveal"><span class="app-ic" data-icon="calculator"></span><div><b>Калькулятор</b><p>Четыре действия, проценты и память.</p></div></li>
-          <li class="app reveal"><span class="app-ic" data-icon="terminal"></span><div><b>Терминал</b><p>Команды help, ls, cat, open, theme, wall, neofetch.</p></div></li>
-          <li class="app reveal"><span class="app-ic" data-icon="textedit"></span><div><b>TextEdit</b><p>Простой редактор для заметок и черновиков.</p></div></li>
-          <li class="app reveal"><span class="app-ic" data-icon="settings"></span><div><b>Настройки</b><p>Оформление, звук и экран, об устройстве.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="finder"></span><div><b>Finder</b><p data-i18n="papki-dokumenty-i-nedavnie-f">Папки, документы и недавние файлы.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="launchpad"></span><div><b>Launchpad</b><p data-i18n="vse-prilozheniya-na-odnom-ek">Все приложения на одном экране, с поиском.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="calendar"></span><div><b data-i18n="kalendar">Календарь</b><p data-i18n="mesyats-tselikom-segodnya-vy">Месяц целиком, сегодня выделено.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="notes"></span><div><b data-i18n="zametki">Заметки</b><p data-i18n="bystrye-zapisi-kotorye-sohra">Быстрые записи, которые сохраняются сами.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="calculator"></span><div><b data-i18n="kalkulyator">Калькулятор</b><p data-i18n="chetyre-deystviya-protsenty">Четыре действия, проценты и память.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="terminal"></span><div><b data-i18n="terminal">Терминал</b><p data-i18n="komandy-help-ls-cat-open-the">Команды help, ls, cat, open, theme, wall, neofetch.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="textedit"></span><div><b>TextEdit</b><p data-i18n="prostoy-redaktor-dlya-zameto">Простой редактор для заметок и черновиков.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="settings"></span><div><b data-i18n="nastroyki">Настройки</b><p data-i18n="oformlenie-zvuk-i-ekran-ob-u">Оформление, звук и экран, об устройстве.</p></div></li>
         </ul>
       </div>
     </section>
@@ -396,9 +397,9 @@
     <section class="sec sec-alt" id="download">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="kicker">Скачать</p>
-          <h2 class="h2">Загрузитесь с образа — и всё</h2>
-          <p class="lead">Загрузочный образ Galaxy OS 26.12: Alpine Linux, Chromium в режиме
+          <p class="kicker" data-i18n="skachat">Скачать</p>
+          <h2 class="h2" data-i18n="zagruzites-s-obraza-i-vse">Загрузитесь с образа — и всё</h2>
+          <p class="lead" data-i18n="zagruzochnyy-obraz-galaxy-os">Загрузочный образ Galaxy OS 26.12: Alpine Linux, Chromium в режиме
             киоска и наш веб-рабочий стол. При первом включении откроется мастер настройки.</p>
         </div>
 
@@ -406,37 +407,37 @@
           <article class="dl-card dl-main reveal">
             <span class="dl-ic" data-icon="galaxy"></span>
             <h3>Galaxy-OS-26.12.iso</h3>
-            <p class="dl-size">326 МБ · 341 835 776 байт</p>
-            <p>Готовый загрузочный образ для VirtualBox, VMware и QEMU. 64-битный
+            <p class="dl-size" data-i18n="326-mb-341-835-776-bayt">326 МБ · 341 835 776 байт</p>
+            <p data-i18n="gotovyy-zagruzochnyy-obraz-d">Готовый загрузочный образ для VirtualBox, VMware и QEMU. 64-битный
               компьютер, 2 ГБ оперативной памяти.</p>
-            <a class="btn btn-primary btn-lg" href="https://github.com/Maxim-Metal-Cat/galaxy-os/releases/download/v26.12/Galaxy-OS-26.12.iso" download>Скачать образ</a>
-            <a class="gh-link dl-src" href="https://github.com/Maxim-Metal-Cat/galaxy-os" target="_blank" rel="noopener noreferrer" aria-label="Исходный код дистрибутива на GitHub" title="Исходный код на GitHub"><span data-icon="github" aria-hidden="true"></span></a>
-            <p class="dl-note">Загрузка начнётся сразу, файл отдаётся с GitHub Releases. Если она прервалась —
+            <a class="btn btn-primary btn-lg" href="https://github.com/Maxim-Metal-Cat/galaxy-os/releases/download/v26.12/Galaxy-OS-26.12.iso" download data-i18n="skachat-obraz">Скачать образ</a>
+            <a class="gh-link dl-src" href="https://github.com/Maxim-Metal-Cat/galaxy-os" target="_blank" rel="noopener noreferrer" aria-label="Исходный код дистрибутива на GitHub" title="Исходный код на GitHub" data-i18n-aria-label="ishodnyy-kod-distributiva-na" data-i18n-title="ishodnyy-kod-na-github"><span data-icon="github" aria-hidden="true"></span></a>
+            <p class="dl-note"><span data-i18n="zagruzka-nachnetsya-srazu-fa">Загрузка начнётся сразу, файл отдаётся с GitHub Releases. Если она прервалась —
               проверьте контрольные суммы ниже после повторного скачивания. Зеркало:
-              <a href="https://gofile.io/d/K1Mv121K" target="_blank" rel="noopener noreferrer">Gofile</a>.</p>
+              </span><a href="https://gofile.io/d/K1Mv121K" target="_blank" rel="noopener noreferrer">Gofile</a>.</p>
             <dl class="hashes">
-              <div><dt>MD5</dt><dd><code id="h-md5">5d8ddf7689c842d63d696087de8b38d5</code><button type="button" class="copy" data-copy="h-md5" aria-label="Скопировать MD5">Копировать</button></dd></div>
-              <div><dt>SHA-256</dt><dd><code id="h-sha">ce95b78547012dddee7f6f7aeaf8741375884a0c6c8d5800331f144e8669fedb</code><button type="button" class="copy" data-copy="h-sha" aria-label="Скопировать SHA-256">Копировать</button></dd></div>
+              <div><dt>MD5</dt><dd><code id="h-md5">5d8ddf7689c842d63d696087de8b38d5</code><button type="button" class="copy" data-copy="h-md5" aria-label="Скопировать MD5" data-i18n-aria-label="skopirovat-md5" data-i18n="kopirovat">Копировать</button></dd></div>
+              <div><dt>SHA-256</dt><dd><code id="h-sha">ce95b78547012dddee7f6f7aeaf8741375884a0c6c8d5800331f144e8669fedb</code><button type="button" class="copy" data-copy="h-sha" aria-label="Скопировать SHA-256" data-i18n-aria-label="skopirovat-sha256" data-i18n="kopirovat">Копировать</button></dd></div>
             </dl>
           </article>
 
           <div class="dl-side">
             <article class="dl-card reveal">
-              <h3>Проект целиком</h3>
-              <p>Веб-рабочий стол, этот сайт, linux-kit для Ubuntu и Debian — всё в одном архиве.</p>
-              <a class="btn btn-ghost" href="../Galaxy-OS-26.12.zip" download>Galaxy-OS-26.12.zip · 65 КБ</a>
+              <h3 data-i18n="proekt-tselikom">Проект целиком</h3>
+              <p data-i18n="vebrabochiy-stol-etot-sayt-l">Веб-рабочий стол, этот сайт, linux-kit для Ubuntu и Debian — всё в одном архиве.</p>
+              <a class="btn btn-ghost" href="../Galaxy-OS-26.12.zip" download data-i18n="galaxyos2612zip-65-kb">Galaxy-OS-26.12.zip · 65 КБ</a>
             </article>
             <article class="dl-card reveal">
-              <h3>Без установки</h3>
-              <p>Откройте рабочий стол прямо в браузере. При первом запуске — мастер настройки.</p>
-              <a class="btn btn-ghost" href="../galaxy-os/index.html">Открыть рабочий стол</a>
+              <h3 data-i18n="bez-ustanovki">Без установки</h3>
+              <p data-i18n="otkroyte-rabochiy-stol-pryam">Откройте рабочий стол прямо в браузере. При первом запуске — мастер настройки.</p>
+              <a class="btn btn-ghost" href="../galaxy-os/index.html" data-i18n="otkryt-rabochiy-stol">Открыть рабочий стол</a>
             </article>
             <article class="dl-card reveal">
-              <h3>Как запустить образ</h3>
+              <h3 data-i18n="kak-zapustit-obraz">Как запустить образ</h3>
               <ol class="dl-steps">
-                <li>Создайте виртуальную машину: 64-бит, 2 ГБ ОЗУ, диск не нужен.</li>
-                <li>Подключите <code>Galaxy-OS-26.12.iso</code> как оптический диск и включите ВМ.</li>
-                <li>Пройдите мастер настройки и войдите под своей учётной записью.</li>
+                <li data-i18n="sozdayte-virtualnuyu-mashinu">Создайте виртуальную машину: 64-бит, 2 ГБ ОЗУ, диск не нужен.</li>
+                <li><span data-i18n="podklyuchite">Подключите </span><code>Galaxy-OS-26.12.iso</code><span data-i18n="kak-opticheskiy-disk-i-vklyu"> как оптический диск и включите ВМ.</span></li>
+                <li data-i18n="proydite-master-nastroyki-i">Пройдите мастер настройки и войдите под своей учётной записью.</li>
               </ol>
             </article>
           </div>
@@ -449,22 +450,24 @@
     <div class="wrap foot-in">
       <div class="foot-brand">
         <span class="brand-mark" data-icon="galaxy"></span>
-        <div><b>Galaxy OS 26.12</b><span>26 год, 12 месяц</span></div>
+        <div><b>Galaxy OS 26.12</b><span data-i18n="26-god-12-mesyats">26 год, 12 месяц</span></div>
       </div>
-      <p class="foot-note">Сделано как веб-приложение: HTML, CSS и JavaScript. Без внешних шрифтов,
+      <p class="foot-note"><span data-i18n="sdelano-kak-vebprilozhenie-h">Сделано как веб-приложение: HTML, CSS и JavaScript. Без внешних шрифтов,
         картинок и библиотек — всё работает без интернета.
-        <a class="gh-link foot-src" href="https://github.com/Maxim-Metal-Cat/galaxy-os" target="_blank" rel="noopener noreferrer" aria-label="Исходный код на GitHub" title="Исходный код на GitHub"><span data-icon="github" aria-hidden="true"></span></a></p>
-      <nav class="foot-links" aria-label="Разделы страницы">
-        <a href="#tour">Демонстрация</a>
-        <a href="#first-run">Первый запуск</a>
-        <a href="#look">Оформление</a>
-        <a href="#apps">Приложения</a>
-        <a href="#download">Скачать</a>
+        </span><a class="gh-link foot-src" href="https://github.com/Maxim-Metal-Cat/galaxy-os" target="_blank" rel="noopener noreferrer" aria-label="Исходный код на GitHub" title="Исходный код на GitHub" data-i18n-aria-label="ishodnyy-kod-na-github" data-i18n-title="ishodnyy-kod-na-github"><span data-icon="github" aria-hidden="true"></span></a></p>
+      <nav class="foot-links" aria-label="Разделы страницы" data-i18n-aria-label="razdely-stranitsy">
+        <a href="#tour" data-i18n="demonstratsiya">Демонстрация</a>
+        <a href="#first-run" data-i18n="pervyy-zapusk">Первый запуск</a>
+        <a href="#look" data-i18n="oformlenie">Оформление</a>
+        <a href="#apps" data-i18n="prilozheniya">Приложения</a>
+        <a href="#download" data-i18n="skachat">Скачать</a>
       </nav>
     </div>
   </footer>
 
   <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n/ru.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>

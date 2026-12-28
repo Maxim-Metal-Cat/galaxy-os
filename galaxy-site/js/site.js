@@ -7,6 +7,8 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  // перевод строк, которые сайт вставляет из JS (словари — js/i18n/*.js)
+  function T(key) { var I = window.GalaxyI18n; return I ? I.t(key) : ''; }
 
   /* ---------- Иконки ---------- */
   function paintIcons(root) {
@@ -172,72 +174,74 @@
     };
     function clock() {
       var d = new Date();
-      var time = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-      var date = d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+      var loc = window.GalaxyI18n ? window.GalaxyI18n.locale() : 'ru-RU';
+      var time = d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+      var date = d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'long' });
       return { time: time, date: date };
     }
 
     var steps = [
       { id: 'welcome', dur: 3200, html: function () {
         return '<div class="wiz-center"><span class="wiz-logo" data-icon="galaxy"></span>' +
-          '<h3 class="wiz-h">Добро пожаловать в Galaxy OS</h3>' +
-          '<p class="wiz-p">Давайте всё настроим: язык, регион, учётную запись и внешний вид. Это займёт пару минут.</p>' +
-          '<p class="wiz-ver">Версия 26.12 · 26 год, 12 месяц</p></div>';
+          '<h3 class="wiz-h">' + T('w.welcome.h') + '</h3>' +
+          '<p class="wiz-p">' + T('w.welcome.p') + '</p>' +
+          '<p class="wiz-ver">' + T('w.welcome.ver') + '</p></div>';
       } },
       { id: 'lang', dur: 2200, html: function () {
-        return '<h3 class="wiz-h">Выберите язык</h3><p class="wiz-p">На этом языке будет работать мастер настройки и системные часы.</p>' +
+        return '<h3 class="wiz-h">' + T('w.lang.h') + '</h3><p class="wiz-p">' + T('w.lang.p') + '</p>' +
           '<ul class="wiz-list">' + opt('Русский', true) + opt('English', false) + '</ul>';
       } },
       { id: 'country', dur: 2200, html: function () {
-        return '<h3 class="wiz-h">Страна или регион</h3><p class="wiz-p">Нужно для формата даты и времени.</p>' +
-          '<ul class="wiz-list">' + opt('Россия', true) + opt('Казахстан', false) + opt('Беларусь', false) + '</ul>';
+        return '<h3 class="wiz-h">' + T('w.country.h') + '</h3><p class="wiz-p">' + T('w.country.p') + '</p>' +
+          '<ul class="wiz-list">' + opt(T('w.country.ru'), true) + opt(T('w.country.kz'), false) + opt(T('w.country.by'), false) + '</ul>';
       } },
       { id: 'kb', dur: 2200, html: function () {
-        return '<h3 class="wiz-h">Раскладка клавиатуры</h3><p class="wiz-p">Основная раскладка вашей клавиатуры.</p>' +
-          '<ul class="wiz-list">' + opt('Русская — английская', true) + opt('Английская', false) + opt('Немецкая', false) + '</ul>';
+        return '<h3 class="wiz-h">' + T('w.kb.h') + '</h3><p class="wiz-p">' + T('w.kb.p') + '</p>' +
+          '<ul class="wiz-list">' + opt(T('w.kb.ruen'), true) + opt(T('w.kb.en'), false) + opt(T('w.kb.de'), false) + '</ul>';
       } },
       { id: 'wifi', dur: 2800, html: function () {
-        return '<h3 class="wiz-h">Подключение к сети Wi-Fi</h3>' +
-          '<p class="wiz-p">Этот образ Galaxy OS 26.12 работает без сети: Wi-Fi и интернет в нём недоступны. Можно продолжить настройку без подключения.</p>' +
-          '<ul class="wiz-list">' + opt('Продолжить без сети', true, '→') + '</ul>';
+        return '<h3 class="wiz-h">' + T('w.wifi.h') + '</h3>' +
+          '<p class="wiz-p">' + T('w.wifi.p') + '</p>'
+          +
+          '<ul class="wiz-list">' + opt(T('w.wifi.opt'), true, '→') + '</ul>';
       } },
       { id: 'priv', dur: 3600, html: function () {
-        return '<h3 class="wiz-h">Конфиденциальность и данные</h3><ul class="wiz-priv">' +
-          '<li>Galaxy OS 26.12 — демонстрационный образ: он работает полностью локально и ничего не отправляет в интернет.</li>' +
-          '<li>Имя, пароль и подсказка сохраняются только в браузере на этом компьютере.</li>' +
-          '<li>Диагностика и аналитика не собираются и никуда не передаются.</li>' +
-          '<li>Пароль нужен только для демонстрации экрана блокировки.</li></ul>';
+        return '<h3 class="wiz-h">' + T('w.priv.h') + '</h3><ul class="wiz-priv">' +
+          '<li>' + T('w.priv.1') + '</li>' +
+          '<li>' + T('w.priv.2') + '</li>' +
+          '<li>' + T('w.priv.3') + '</li>' +
+          '<li>' + T('w.priv.4') + '</li></ul>';
       } },
       { id: 'id', dur: 2600, html: function () {
-        return '<h3 class="wiz-h">Вход в Galaxy ID</h3><p class="wiz-p">Galaxy ID — единая учётная запись для сервисов Galaxy.</p>' +
-          '<div class="wiz-fields">' + field('Galaxy ID (эл. почта)', 'name@example.com', true) + field('Пароль', '••••••') + '</div>' +
-          '<ul class="wiz-list">' + opt('Настроить позже', false, '→') + '</ul>';
+        return '<h3 class="wiz-h">' + T('w.id.h') + '</h3><p class="wiz-p">' + T('w.id.p') + '</p>' +
+          '<div class="wiz-fields">' + field(T('w.id.mail'), 'name@example.com', true) + field(T('w.pass'), '••••••') + '</div>' +
+          '<ul class="wiz-list">' + opt(T('w.id.later'), false, '→') + '</ul>';
       } },
       { id: 'terms', dur: 2800, html: function () {
-        return '<h3 class="wiz-h">Условия использования</h3>' +
+        return '<h3 class="wiz-h">' + T('w.terms.h') + '</h3>' +
           '<div class="wiz-terms" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
-          '<div class="wiz-age is-on"><span class="wiz-opt-ck" aria-hidden="true"></span>Я принимаю условия использования</div>';
+          '<div class="wiz-age is-on"><span class="wiz-opt-ck" aria-hidden="true"></span>' + T('w.terms.accept') + '</div>';
       } },
       { id: 'acc', dur: 3200, html: function () {
-        return '<h3 class="wiz-h">Создание учётной записи</h3><p class="wiz-p">Это имя будет отображаться на экране входа.</p>' +
-          '<div class="wiz-fields">' + field('Имя и фамилия', 'Алекс Петров', true) + field('Имя учётной записи', 'alex') +
-          field('Пароль', '••••••••') + field('Подтвердите пароль', '••••••••') + '</div>';
+        return '<h3 class="wiz-h">' + T('w.acc.h') + '</h3><p class="wiz-p">' + T('w.acc.p') + '</p>' +
+          '<div class="wiz-fields">' + field(T('w.acc.name'), T('w.acc.nameval'), true) + field(T('w.acc.user'), 'alex') +
+          field(T('w.pass'), '••••••••') + field(T('w.acc.confirm'), '••••••••') + '</div>';
       } },
       { id: 'look', dur: 3200, html: function () {
-        return '<h3 class="wiz-h">Выберите оформление</h3><p class="wiz-p">Это можно изменить позже в Настройках.</p>' +
+        return '<h3 class="wiz-h">' + T('w.look.h') + '</h3><p class="wiz-p">' + T('w.look.p') + '</p>' +
           '<div class="wiz-look">' +
-          '<div class="wiz-wall is-on" style="background-image:url(' + WALL + 'galaxy.svg)"><b>Галактика</b></div>' +
-          '<div class="wiz-wall" style="background-image:url(' + WALL + 'aurora.svg)"><b>Северное сияние</b></div></div>' +
-          '<div class="wiz-row"><span class="wiz-chip is-on"><i style="background:#0a84ff"></i>Тёмное</span>' +
-          '<span class="wiz-chip"><i style="background:#bf5af2"></i>Акцент</span></div>';
+          '<div class="wiz-wall is-on" style="background-image:url(' + WALL + 'galaxy.svg)"><b>' + T('w.look.galaxy') + '</b></div>' +
+          '<div class="wiz-wall" style="background-image:url(' + WALL + 'aurora.svg)"><b>' + T('w.look.aurora') + '</b></div></div>' +
+          '<div class="wiz-row"><span class="wiz-chip is-on"><i style="background:#0a84ff"></i>' + T('w.look.dark') + '</span>' +
+          '<span class="wiz-chip"><i style="background:#bf5af2"></i>' + T('w.look.accent') + '</span></div>';
       } },
       { id: 'finish', dur: 4600, html: function () {
-        return '<h3 class="wiz-h">Начинаем работу</h3><p class="wiz-p">Настраиваем Galaxy OS под вас…</p>' +
-          '<div class="wiz-task"><span class="wiz-task-ic" aria-hidden="true"></span><span>Создаём учётную запись Алекс Петров</span></div>' +
-          '<div class="wiz-task"><span class="wiz-task-ic" aria-hidden="true"></span><span>Применяем оформление</span></div>' +
-          '<div class="wiz-task"><span class="wiz-task-ic" aria-hidden="true"></span><span>Готовим рабочий стол</span></div>' +
+        return '<h3 class="wiz-h">' + T('w.finish.h') + '</h3><p class="wiz-p">' + T('w.finish.p') + '</p>' +
+          '<div class="wiz-task"><span class="wiz-task-ic" aria-hidden="true"></span><span>' + T('w.finish.acc') + '</span></div>' +
+          '<div class="wiz-task"><span class="wiz-task-ic" aria-hidden="true"></span><span>' + T('w.finish.look') + '</span></div>' +
+          '<div class="wiz-task"><span class="wiz-task-ic" aria-hidden="true"></span><span>' + T('w.finish.desk') + '</span></div>' +
           '<div class="wiz-finbar"><span></span></div>' +
-          '<span class="wiz-done">Готово — можно входить</span>';
+          '<span class="wiz-done">' + T('w.finish.done') + '</span>';
       }, after: function (root, later) {
         var tasks = $$('.wiz-task', root), fill = $('.wiz-finbar span', root), done = $('.wiz-done', root);
         tasks.forEach(function (t, i) {
@@ -250,9 +254,9 @@
       { id: 'lock', dur: 4200, html: function () {
         var c = clock();
         return '<div class="wiz-lockscr"><div class="wiz-time">' + c.time + '</div><div class="wiz-date">' + c.date + '</div>' +
-          '<div class="wiz-ava">А</div><div class="wiz-name">Алекс Петров</div>' +
+          '<div class="wiz-ava">' + T('a') + '</div><div class="wiz-name">' + T('w.acc.nameval') + '</div>' +
           '<div class="wiz-pass" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div>' +
-          '<div class="wiz-ok">Пароль принят — добро пожаловать!</div></div>';
+          '<div class="wiz-ok">' + T('w.lock.ok') + '</div></div>';
       }, after: function (root, later) {
         var dotsEl = $$('.wiz-pass i', root), ok = $('.wiz-ok', root);
         dotsEl.forEach(function (d, i) { later(function () { d.classList.add('on'); }, 350 + i * 130); });
@@ -293,7 +297,7 @@
     function syncPause() {
       if (!btnPause) return;
       btnPause.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      btnPause.textContent = paused ? 'Продолжить' : 'Пауза';
+      btnPause.textContent = paused ? T('w.play') : T('w.pause');
     }
     if (btnPause) btnPause.addEventListener('click', function () {
       paused = !paused;
@@ -314,6 +318,7 @@
 
     syncPause();
     show(0);
+    if (window.GalaxyI18n) window.GalaxyI18n.onChange(function () { syncPause(); show(idx); });
   })();
 
   /* ---------- Оформление: тема, акцент, обои ---------- */
@@ -324,18 +329,28 @@
     var accWrap = $('#look-accents', look), wallWrap = $('#look-walls', look);
     if (!preview || !accWrap || !wallWrap) return;
 
+        /** @type {Array<{id: string, name: string, color: string}>} */
     var accents = (G.accents && G.accents.length) ? G.accents : [{ id: 'blue', name: 'Синий', color: '#0a84ff' }];
-    accWrap.innerHTML = accents.map(function (a, i) {
-      return '<button type="button" class="swatch' + (i === 0 ? ' is-on' : '') + '" data-color="' + a.color + '" aria-label="Акцент: ' + a.name + '" aria-pressed="' + (i === 0) + '" title="' + a.name + '"><i style="background:' + a.color + '"></i></button>';
-    }).join('');
-
     var walls = [
-      { id: 'galaxy', name: 'Галактика' }, { id: 'aurora', name: 'Северное сияние' },
-      { id: 'midnight', name: 'Полночь' }, { id: 'sunset', name: 'Закат' }, { id: 'graphite', name: 'Графит' }
+      { id: 'galaxy' }, { id: 'aurora' }, { id: 'midnight' }, { id: 'sunset' }, { id: 'graphite' }
     ];
-    wallWrap.innerHTML = walls.map(function (w, i) {
-      return '<button type="button" class="wall' + (i === 0 ? ' is-on' : '') + '" data-wall="' + w.id + '" style="background-image:url(assets/wallpapers/' + w.id + '.svg)" aria-label="Обои: ' + w.name + '" aria-pressed="' + (i === 0) + '"></button>';
-    }).join('');
+    var accIdx = 0, wallIdx = 0;
+    function accName(a) { return T('look.accent.' + a.id) || a.name; }
+    function wallName(w) { return T('look.wall.' + w.id); }
+    function renderAccents() {
+      accWrap.innerHTML = accents.map(function (a, i) {
+        var n = accName(a);
+        return '<button type="button" class="swatch' + (i === accIdx ? ' is-on' : '') + '" data-color="' + a.color + '" aria-label="' + T('look.aria.accent') + ' ' + n + '" aria-pressed="' + (i === accIdx) + '" title="' + n + '"><i style="background:' + a.color + '"></i></button>';
+      }).join('');
+    }
+    function renderWalls() {
+      wallWrap.innerHTML = walls.map(function (w, i) {
+        return '<button type="button" class="wall' + (i === wallIdx ? ' is-on' : '') + '" data-wall="' + w.id + '" style="background-image:url(assets/wallpapers/' + w.id + '.svg)" aria-label="' + T('look.aria.wall') + ' ' + wallName(w) + '" aria-pressed="' + (i === wallIdx) + '"></button>';
+      }).join('');
+    }
+    renderAccents();
+    renderWalls();
+    if (window.GalaxyI18n) window.GalaxyI18n.onChange(function () { renderAccents(); renderWalls(); });
 
     function swap() {
       preview.classList.remove('swap');
@@ -363,9 +378,11 @@
         applyTheme(btn.getAttribute('data-theme'));
         swap();
       } else if (btn.classList.contains('swatch')) {
+        accIdx = accents.findIndex(function (a) { return a.color === btn.getAttribute('data-color'); });
         pick(accWrap, btn);
         preview.style.setProperty('--accent', btn.getAttribute('data-color'));
       } else if (btn.classList.contains('wall')) {
+        wallIdx = walls.findIndex(function (w) { return w.id === btn.getAttribute('data-wall'); });
         pick(wallWrap, btn);
         var wall = $('.lp-wall', preview);
         if (wall) wall.style.backgroundImage = 'url(assets/wallpapers/' + btn.getAttribute('data-wall') + '.svg)';
@@ -421,8 +438,9 @@
     function setPlayUi() {
       if (!playBtn) return;
       playBtn.setAttribute('aria-pressed', playing ? 'false' : 'true');
-      playBtn.textContent = playing ? 'Пауза' : 'Продолжить';
+      playBtn.textContent = playing ? T('tour.pause') : T('tour.play');
     }
+    if (window.GalaxyI18n) window.GalaxyI18n.onChange(setPlayUi);
 
     function pause() {
       if (!playing) return;
@@ -548,9 +566,9 @@
       if (!el) return;
       var text = el.textContent.trim(), ok = false;
       function done() {
-        btn.textContent = ok ? 'Скопировано' : 'Не удалось';
+        btn.textContent = ok ? T('copy.done') : T('copy.fail');
         btn.classList.toggle('ok', ok);
-        setTimeout(function () { btn.textContent = 'Копировать'; btn.classList.remove('ok'); }, 1800);
+        setTimeout(function () { var I = window.GalaxyI18n; btn.textContent = I ? I.t(btn.getAttribute('data-i18n'), 'Копировать') : 'Копировать'; btn.classList.remove('ok'); }, 1800);
       }
       function fallback() {
         try {

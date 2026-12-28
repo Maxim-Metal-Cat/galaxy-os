@@ -138,6 +138,21 @@
     ['yo', "Yorùbá", "Yoruba", 'yo-NG', false],
     ['zu', "isiZulu", "Zulu", 'zu-ZA', false]
   ];
+  // страна (или регион) языка -> файл флага img/flags/<код>.svg; пустая строка — значок-глобус
+  var FLAGS = {
+    af:'za', sq:'al', am:'et', ar:'sa', hy:'am', as:'in', ay:'bo', az:'az', bm:'ml', eu:'es-pv', be:'by',
+    bn:'bd', bho:'in', bs:'ba', bg:'bg', ca:'es-ct', ceb:'ph', ny:'mw', 'zh-CN':'cn', 'zh-TW':'tw', co:'fr',
+    hr:'hr', cs:'cz', da:'dk', dv:'mv', doi:'in', nl:'nl', en:'gb', eo:'', et:'ee', ee:'gh', tl:'ph', fi:'fi',
+    fr:'fr', fy:'nl', gl:'es-ga', ka:'ge', de:'de', el:'gr', gn:'py', gu:'in', ht:'ht', ha:'ng', haw:'us',
+    he:'il', hi:'in', hmn:'', hu:'hu', is:'is', ig:'ng', ilo:'ph', id:'id', ga:'ie', it:'it', ja:'jp', jv:'id',
+    kn:'in', kk:'kz', km:'kh', rw:'rw', gom:'in', ko:'kr', kri:'sl', ku:'tr', ckb:'iq', ky:'kg', lo:'la',
+    la:'', lv:'lv', ln:'cd', lt:'lt', lg:'ug', lb:'lu', mk:'mk', mai:'in', mg:'mg', ms:'my', ml:'in', mt:'mt',
+    mi:'nz', mr:'in', lus:'in', mn:'mn', my:'mm', ne:'np', no:'no', or:'in', om:'et', ps:'af', fa:'ir',
+    pl:'pl', pt:'br', pa:'in', qu:'pe', ro:'ro', ru:'ru', nso:'za', sm:'ws', sa:'in', gd:'gb-sct', sr:'rs',
+    st:'za', sn:'zw', sd:'pk', si:'lk', sk:'sk', sl:'si', so:'so', es:'es', su:'id', sw:'ke', sv:'se', tg:'tj',
+    ta:'in', tt:'ru', te:'in', th:'th', ti:'er', ts:'za', tr:'tr', tk:'tm', ak:'gh', uk:'ua', ur:'pk', ug:'cn',
+    uz:'uz', vi:'vn', cy:'gb-wls', xh:'za', yi:'il', yo:'ng', zu:'za'
+  };
   var byCode = {};
   LANGS.forEach(function (l) { byCode[l[0]] = l; });
 
@@ -232,15 +247,22 @@
   document.body.appendChild(modal);
   var list = $('.lang-list', modal), search = $('.lang-search', modal), lastFocus = null;
 
+  var GLOBE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+    '<path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   function buildList(q) {
     q = (q || '').trim().toLowerCase();
     var items = LANGS.filter(function (l) {
       return !q || l[1].toLowerCase().indexOf(q) >= 0 || l[2].toLowerCase().indexOf(q) >= 0 || l[0].toLowerCase().indexOf(q) === 0;
     });
     list.innerHTML = items.length ? items.map(function (l) {
+      var f = FLAGS[l[0]];
+      var flag = f
+        ? '<img class="lang-flag" src="img/flags/' + f + '.svg" alt="" width="24" height="18">'
+        : '<span class="lang-flag lang-flag-none" aria-hidden="true">' + GLOBE_SVG + '</span>';
       return '<li role="presentation"><button type="button" class="lang-item' + (l[0] === current ? ' is-on' : '') +
         '" role="option" aria-selected="' + (l[0] === current) + '" data-code="' + l[0] + '" lang="' + l[0] + '">' +
-        '<span class="lang-item-name">' + l[1] + '</span><span class="lang-item-en">' + l[2] + '</span></button></li>';
+        flag + '<span class="lang-item-name">' + l[1] + '</span><span class="lang-item-en">' + l[2] + '</span></button></li>';
     }).join('') : '<li class="lang-empty" aria-live="polite">' + I18n.t('nichego-ne-naydeno') + '</li>';
   }
   function markCurrent() {

@@ -1,4 +1,4 @@
-/* Galaxy OS 26.12 — сайт: иконки, звёзды, появление блоков, макет мастера, демо оформления. */
+/* Galaxy OS 26.12 — сайт: иконки, звёзды, экран загрузки, появление блоков, макет мастера, демо оформления, эффекты героя. */
 (function () {
   'use strict';
   var doc = document.documentElement;
@@ -379,6 +379,74 @@
       if (auto) applyTheme('auto');
     });
     applyTheme('dark');
+  })();
+
+  /* ---------- Экран загрузки: передаём эстафету герою ---------- */
+  (function boot() {
+    if (!doc.classList.contains('booting')) return;
+    setTimeout(function () {
+      doc.classList.remove('booting');
+      doc.classList.add('booted');
+      try { sessionStorage.setItem('galaxy-boot', '1'); } catch (e) {}
+    }, 1750);
+  })();
+
+  /* ---------- Полоса прокрутки и параллакс макета ---------- */
+  (function scrollUi() {
+    var bar = document.createElement('div');
+    bar.className = 'scroll-prog';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var screen = $('.mock-screen');
+    var raf = 0;
+    function upd() {
+      raf = 0;
+      var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      var p = Math.min(1, Math.max(0, window.scrollY / max));
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      if (screen) {
+        var py = reduce.matches ? 0 : Math.min(window.scrollY, 900) * 0.07;
+        screen.style.setProperty('--py', py.toFixed(1) + 'px');
+      }
+    }
+    function req() { if (!raf) raf = requestAnimationFrame(upd); }
+    upd();
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+  })();
+
+  /* ---------- Док в макете увеличивает иконки, как в macOS ---------- */
+  (function dockZoom() {
+    var dock = $('.mock-dock');
+    if (!dock || reduce.matches) return;
+    var ics = $$('.dock-ic', dock);
+    dock.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      for (var i = 0; i < ics.length; i++) {
+        var r = ics[i].getBoundingClientRect();
+        var d = Math.abs((r.left + r.width / 2) - e.clientX);
+        var f = Math.max(0, 1 - d / (r.width * 1.7));
+        ics[i].style.transform = f > 0.01
+          ? 'translateY(' + (-10 * f).toFixed(2) + 'px) scale(' + (1 + 0.5 * f * f).toFixed(3) + ')'
+          : '';
+      }
+    });
+    dock.addEventListener('pointerleave', function () {
+      ics.forEach(function (ic) { ic.style.transform = ''; });
+    });
+  })();
+
+  /* ---------- Подсветка карточек приложений за курсором ---------- */
+  (function spotlight() {
+    if (reduce.matches) return;
+    $$('.app').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+      });
+    });
   })();
 
   /* ---------- Копирование контрольных сумм ---------- */

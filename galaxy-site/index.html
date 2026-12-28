@@ -8,9 +8,31 @@
   <title>Galaxy OS 26.12 — операционная система, в которой всё на своём месте</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('galaxy-boot') === '1'; } catch (e) {}
+      if (reduce || seen) return;
+      d.classList.add('booting');
+      setTimeout(function () {
+        d.classList.remove('booting');
+        d.classList.add('booted');
+        try { sessionStorage.setItem('galaxy-boot', '1'); } catch (e) {}
+      }, 1800);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержимому</a>
+  <div class="boot" aria-hidden="true">
+    <div class="boot-in">
+      <span class="boot-logo" data-icon="galaxy"></span>
+      <p class="boot-name">Galaxy OS <span>26.12</span></p>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
 
   <header class="nav" id="nav">
     <div class="wrap nav-in">

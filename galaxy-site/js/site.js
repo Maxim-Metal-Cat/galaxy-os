@@ -491,6 +491,25 @@
     }
   })();
 
+  /* ---------- Трейлер: большая кнопка поверх постера, дальше — родные элементы управления ---------- */
+  (function trailer() {
+    var box = $('#trailer-box');
+    if (!box) return;
+    var video = $('#trailer-video', box), btn = $('#trailer-play', box);
+    if (!video || !btn) return;
+    function hide() { btn.hidden = true; }
+    btn.addEventListener('click', function () {
+      hide();
+      video.controls = true; // панель плеера появляется только после старта, постер остаётся чистым
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { btn.hidden = false; video.controls = false; });
+      if (video.focus) video.focus({ preventScroll: true });
+    });
+    video.addEventListener('play', hide);
+    // после конца ролика кнопка возвращается, чтобы его можно было пересмотреть в один клик
+    video.addEventListener('ended', function () { video.controls = false; btn.hidden = false; });
+  })();
+
   /* ---------- Экран загрузки: передаём эстафету герою ---------- */
   (function boot() {
     if (!doc.classList.contains('booting')) return;

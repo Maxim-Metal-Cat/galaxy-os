@@ -41,6 +41,7 @@
         <span class="brand-name">Galaxy OS <b>26.12</b></span>
       </a>
       <nav class="nav-links" aria-label="Разделы страницы" data-i18n-aria-label="razdely-stranitsy">
+        <a href="#trailer" data-i18n="treyler">Трейлер</a>
         <a class="nav-wide" href="#tour" data-i18n="demonstratsiya">Демонстрация</a>
         <a href="#first-run" data-i18n="pervyy-zapusk">Первый запуск</a>
         <a href="#look" data-i18n="oformlenie">Оформление</a>
@@ -148,6 +149,31 @@
         <span data-i18n="master-pervogo-zapuska">Мастер первого запуска</span><i>✦</i><span data-i18n="ekran-vhoda-s-parolem">Экран входа с паролем</span><i>✦</i><span data-i18n="punkt-upravleniya">Пункт управления</span><i>✦</i><span>Launchpad</span><i>✦</i><span data-i18n="8-prilozheniy">8 приложений</span><i>✦</i><span data-i18n="5-oboev">5 обоев</span><i>✦</i><span data-i18n="temnaya-i-svetlaya-tema">Тёмная и светлая тема</span><i>✦</i>
       </div>
     </div>
+
+    <!-- ================= Трейлер ================= -->
+    <section class="sec trailer-sec" id="trailer">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker" data-i18n="treyler">Трейлер</p>
+          <h2 class="h2" data-i18n="galaxy-os-za-59-sekund">Galaxy OS за 59 секунд</h2>
+          <p class="lead" data-i18n="vse-ponastoyaschemu-zagruzka">Всё по-настоящему: загрузка, мастер первого запуска, экран входа, рабочий стол, Finder, Терминал, Launchpad, Настройки и Пункт управления. Записано в браузере.</p>
+        </div>
+
+        <div class="trailer reveal" id="trailer-box">
+          <div class="trailer-frame">
+            <video class="trailer-video" id="trailer-video" poster="assets/trailer-poster.jpg" width="1280" height="720" preload="none" playsinline
+              aria-label="Трейлер Galaxy OS 26.12" data-i18n-aria-label="treyler-galaxy-os-2612">
+              <source src="assets/trailer.mp4" type="video/mp4">
+            </video>
+            <button class="trailer-play" id="trailer-play" type="button" aria-label="Смотреть трейлер" data-i18n-aria-label="smotret-treyler">
+              <span class="trailer-play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 5.2v13.6a.9.9 0 0 0 1.38.76l10.6-6.8a.9.9 0 0 0 0-1.52L9.78 4.44A.9.9 0 0 0 8.4 5.2Z"/></svg></span>
+              <span class="trailer-play-txt" data-i18n="smotret-treyler">Смотреть трейлер</span>
+            </button>
+          </div>
+          <p class="trailer-note" data-i18n="59-sekund-bez-zvuka">59 секунд · видео без звука</p>
+        </div>
+      </div>
+    </section>
 
     <!-- ================= Демонстрация ================= -->
     <section class="sec sec-alt tour-sec" id="tour">

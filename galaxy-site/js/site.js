@@ -330,7 +330,7 @@
     if (!preview || !accWrap || !wallWrap) return;
 
         /** @type {Array<{id: string, name: string, color: string}>} */
-    var accents = (G.accents && G.accents.length) ? G.accents : [{ id: 'blue', name: 'Синий', color: '#0a84ff' }];
+    var accents = (G.accents && G.accents.length) ? G.accents : [{ id: 'blue', name: T('look.accent.blue') || 'Blue', color: '#0a84ff' }];
     var walls = [
       { id: 'galaxy' }, { id: 'aurora' }, { id: 'midnight' }, { id: 'sunset' }, { id: 'graphite' }
     ];
@@ -587,7 +587,7 @@
       function done() {
         btn.textContent = ok ? T('copy.done') : T('copy.fail');
         btn.classList.toggle('ok', ok);
-        setTimeout(function () { var I = window.GalaxyI18n; btn.textContent = I ? I.t(btn.getAttribute('data-i18n'), 'Копировать') : 'Копировать'; btn.classList.remove('ok'); }, 1800);
+        setTimeout(function () { var I = window.GalaxyI18n; btn.textContent = T(btn.getAttribute('data-i18n')); btn.classList.remove('ok'); }, 1800);
       }
       function fallback() {
         try {

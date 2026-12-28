@@ -172,6 +172,7 @@
     setLabel(label);
     if (window.GalaxyTrailerSetup) window.GalaxyTrailerSetup.render(f);
     if (window.GalaxyTrailerLock) window.GalaxyTrailerLock.render(f);
+    if (window.GalaxyTrailerRe) window.GalaxyTrailerRe.render(f);
   }
 
   function sync() {
@@ -179,6 +180,7 @@
       setCard('poster'); setLabel(null);
       if (window.GalaxyTrailerSetup) window.GalaxyTrailerSetup.render(-1);
       if (window.GalaxyTrailerLock) window.GalaxyTrailerLock.render(-1);
+      if (window.GalaxyTrailerRe) window.GalaxyTrailerRe.render(-1);
       return;
     }
     render(video.currentTime);

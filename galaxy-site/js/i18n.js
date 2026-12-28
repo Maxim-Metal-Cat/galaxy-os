@@ -194,6 +194,7 @@
       if (r && r[key] != null) return r[key];
       return fallback != null ? fallback : '';
     },
+    dict: function (code) { return dicts[code || current] || null; },
     locale: function (code) { var l = byCode[code || current]; return l ? l[3] : 'ru-RU'; },
     onChange: function (fn) { listeners.push(fn); },
     apply: function () {

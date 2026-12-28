@@ -170,10 +170,15 @@
       if (f >= LABELS[i][1] && f < LABELS[i][2]) { label = LABELS[i][0]; break; }
     }
     setLabel(label);
+    if (window.GalaxyTrailerSetup) window.GalaxyTrailerSetup.render(f);
   }
 
   function sync() {
-    if (!started) { setCard('poster'); setLabel(null); return; }
+    if (!started) {
+      setCard('poster'); setLabel(null);
+      if (window.GalaxyTrailerSetup) window.GalaxyTrailerSetup.render(-1);
+      return;
+    }
     render(video.currentTime);
   }
 

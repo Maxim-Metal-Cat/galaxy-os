@@ -1,4 +1,4 @@
-/* Ядро Galaxy OS 26.12: рабочий стол, менеджер окон, док, строка меню,
+/* Ядро Galaxy OS 26.12.1: рабочий стол, менеджер окон, док, строка меню,
    Launchpad, Пункт управления, загрузка, блокировка и выключение. */
 (function () {
   const G = window.Galaxy;
@@ -179,7 +179,9 @@
     el.lock.setAttribute('aria-hidden', 'true');
     const s = G.setup.lock();
     setTimeout(() => { el.lock.classList.add('hidden'); el.lock.classList.remove('leaving'); }, 460);
-    setTimeout(() => { G.notify('Galaxy OS 26.12', s.welcome, 'galaxy'); }, 700);
+    setTimeout(() => { G.notify('Galaxy OS 26.12.1', s.welcome, 'galaxy'); }, 700);
+    // Проверка обновлений после входа: окно «Обновление ПО» появляется само.
+    setTimeout(() => { if (G.updater) G.updater.autoCheck(); }, 1800);
   }
   el.lockForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -217,7 +219,10 @@
       onDone: (p) => {
         applySetupProfile(p);
         if (lockAfter) showLock();
-        else G.notify('Galaxy OS 26.12', G.setup.lock().done, 'galaxy');
+        else {
+          G.notify('Galaxy OS 26.12.1', G.setup.lock().done, 'galaxy');
+          setTimeout(() => { if (G.updater) G.updater.autoCheck(); }, 1800);
+        }
       }
     });
   }
@@ -286,7 +291,7 @@
     return best;
   }
   function updateDocTitle() {
-    document.title = activeWin ? activeWin.app.name + ' — Galaxy OS 26.12' : 'Galaxy OS 26.12';
+    document.title = activeWin ? activeWin.app.name + ' — Galaxy OS 26.12.1' : 'Galaxy OS 26.12.1';
   }
   function updateDock() {
     el.dock.querySelectorAll('[data-app]').forEach((b) => {

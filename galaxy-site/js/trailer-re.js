@@ -403,6 +403,19 @@
     for (var i = 0; i < 7; i++) wds.push(cap(fmt({ weekday: 'short' }, new Date(2026, 11, 28 + i)) || ''));
     var monthTitle = cap(fmt({ month: 'long', year: 'numeric' }, new Date(2026, 11, 1)) || '');
 
+    // готовые форматы из js/dates.js: одинаковы во всех браузерах, не зависят от ICU посетителя
+    var G = (window.GalaxyDates || {})[I18n.lang];
+    if (G) {
+      longDate = G.ld; shortDate = G.sd; pct = G.pct; wds = G.wd.slice(); monthTitle = G.mt;
+      T9 = G.t929; T16 = G.t1016; T17 = G.t1017; T28 = G.t928; dec = G.dec;
+      dg = function (n) {
+        var s = String(n), o = '';
+        for (var j = 0; j < s.length; j++) { var c = s.charCodeAt(j) - 48; o += (c >= 0 && c <= 9) ? G.dg.charAt(c) : s.charAt(j); }
+        return o;
+      };
+      nf2 = { format: function (v) { return v === 26.12 ? G.n26 : G.n313; } };
+    }
+
     var name = tr('tr-su-name') || tr('tr-re-r-user');
     var first = name;
     try {
@@ -437,7 +450,8 @@
     setT(R.calM, monthTitle);
     setT(R.calF, tr('tr-re-today') + ' · ' + longDate);
     R.calWd.forEach(function (el, i) { setT(el, wds[i]); });
-    R.calD.forEach(function (el, i) { setT(el, dg(i)); });
+    // 1 декабря 2026 — вторник: ячейка 0 — 30 ноября (тусклая), 32–34 — 1–3 января
+    R.calD.forEach(function (el, i) { setT(el, i === 0 ? dg(30) : i <= 31 ? dg(i) : dg(i - 31)); });
     setT(R.nPPlan, tr('tr-re-plan-1') + ' ' + tr('tr-re-plan-2') + '…');
     setT(R.cDec, dec);
     setT(R.mbDate, shortDate);

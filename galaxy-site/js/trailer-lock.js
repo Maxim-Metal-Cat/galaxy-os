@@ -123,7 +123,9 @@
       else first = Array.from(name)[0];
     } catch (e) { first = name.charAt(0); }
     try { first = first.toLocaleUpperCase(loc); } catch (e) { first = first.toUpperCase(); }
+    var G = (window.GalaxyDates || {})[I18n.lang];
     function tm(min) {
+      if (G) return min === 28 ? G.t0928 : G.t0929;
       try { return new Intl.DateTimeFormat(loc, { hour: '2-digit', minute: '2-digit' }).format(new Date(2026, 11, 28, 9, min)); }
       catch (e) { return '09:' + min; }
     }
@@ -134,6 +136,7 @@
     catch (e) { shortDate = '28.12'; }
     try { pct = new Intl.NumberFormat(loc, { style: 'percent' }).format(1); }
     catch (e) { pct = '100 %'; }
+    if (G) { longDate = G.ld; shortDate = G.sd; pct = G.pct; }
     S = {
       loc: loc, date: longDate, t28: tm(28), t29: tm(29), shortDate: shortDate, pct: pct,
       name: name, initial: first,

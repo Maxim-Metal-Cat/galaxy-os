@@ -174,10 +174,23 @@
     };
     function clock() {
       var d = new Date();
+      var lang = window.GalaxyI18n ? window.GalaxyI18n.lang : 'ru';
+      var G = window.GalaxyDates && window.GalaxyDates[lang];
+      if (G) {
+        var num = function (n) {
+          var s = String(n), o = '';
+          for (var j = 0; j < s.length; j++) o += G.dg.charAt(+s.charAt(j));
+          return o;
+        };
+        var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+        var time = num(pad(d.getHours()) + ':' + pad(d.getMinutes()));
+        var date = G.ws[d.getDay()] + ', ' + num(pad(d.getDate())) + ' ' + G.ms[d.getMonth()];
+        return { time: time, date: date };
+      }
       var loc = window.GalaxyI18n ? window.GalaxyI18n.locale() : 'ru-RU';
-      var time = d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
-      var date = d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'long' });
-      return { time: time, date: date };
+      var time2 = d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+      var date2 = d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'long' });
+      return { time: time2, date: date2 };
     }
 
     var steps = [

@@ -381,6 +381,98 @@
     applyTheme('dark');
   })();
 
+  /* ---------- Демонстрация: тур по системе ---------- */
+  (function tourDemo() {
+    var tour = $('#tour-demo');
+    if (!tour) return;
+    var screen = $('#tour-screen', tour);
+    var steps = $$('.tour-step', tour);
+    if (!screen || !steps.length) return;
+    var playBtn = $('#tour-play', tour), prevBtn = $('#tour-prev', tour), nextBtn = $('#tour-next', tour);
+    var cur = -1, playing = false, started = false, timer = 0;
+
+    function dur(i) { return +steps[i].getAttribute('data-dur') || 4000; }
+
+    // снимает подсветку, возвращает её нужной главе и перезапускает её полосу прогресса
+    function mark(i) {
+      var btn = steps[i];
+      steps.forEach(function (b) {
+        b.classList.remove('on');
+        b.removeAttribute('aria-current');
+      });
+      btn.style.setProperty('--dur', dur(i) + 'ms');
+      void btn.offsetWidth;
+      btn.classList.add('on');
+      btn.setAttribute('aria-current', 'step');
+    }
+
+    function schedule(ms) {
+      clearTimeout(timer);
+      timer = setTimeout(function () { activate(cur + 1); }, ms);
+    }
+
+    function activate(i) {
+      cur = (i + steps.length) % steps.length;
+      screen.setAttribute('data-scene', steps[cur].getAttribute('data-scene'));
+      mark(cur);
+      if (playing) schedule(dur(cur));
+    }
+
+    function setPlayUi() {
+      if (!playBtn) return;
+      playBtn.setAttribute('aria-pressed', playing ? 'false' : 'true');
+      playBtn.textContent = playing ? 'Пауза' : 'Продолжить';
+    }
+
+    function pause() {
+      if (!playing) return;
+      playing = false;
+      clearTimeout(timer);
+      tour.classList.add('is-paused');
+      setPlayUi();
+    }
+
+    // после паузы текущая глава начинается заново
+    function play() {
+      if (playing || reduce.matches) return;
+      playing = true;
+      tour.classList.remove('is-paused');
+      setPlayUi();
+      if (cur < 0) { activate(0); return; }
+      mark(cur);
+      schedule(dur(cur));
+    }
+
+    if (playBtn) playBtn.addEventListener('click', function () { if (playing) pause(); else play(); });
+    if (prevBtn) prevBtn.addEventListener('click', function () { activate(cur < 0 ? steps.length - 1 : cur - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { activate(cur + 1); });
+    tour.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.tour-step') : null;
+      var i = btn ? steps.indexOf(btn) : -1;
+      if (i >= 0) activate(i);
+    });
+
+    if (reduce.matches) {
+      if (playBtn) playBtn.hidden = true;
+      return;
+    }
+
+    // автопоказ начинается, когда тур появляется на экране
+    if ('IntersectionObserver' in window) {
+      var tio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting || started) return;
+          started = true;
+          tio.disconnect();
+          play();
+        });
+      }, { threshold: 0.35 });
+      tio.observe(tour);
+    } else {
+      play();
+    }
+  })();
+
   /* ---------- Экран загрузки: передаём эстафету герою ---------- */
   (function boot() {
     if (!doc.classList.contains('booting')) return;

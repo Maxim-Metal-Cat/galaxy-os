@@ -41,6 +41,7 @@
         <span class="brand-name">Galaxy OS <b>26.12</b></span>
       </a>
       <nav class="nav-links" aria-label="Разделы страницы">
+        <a class="nav-wide" href="#tour">Демонстрация</a>
         <a href="#first-run">Первый запуск</a>
         <a href="#look">Оформление</a>
         <a href="#apps">Приложения</a>
@@ -146,6 +147,130 @@
         <span>Мастер первого запуска</span><i>✦</i><span>Экран входа с паролем</span><i>✦</i><span>Пункт управления</span><i>✦</i><span>Launchpad</span><i>✦</i><span>8 приложений</span><i>✦</i><span>5 обоев</span><i>✦</i><span>Тёмная и светлая тема</span><i>✦</i>
       </div>
     </div>
+
+    <!-- ================= Демонстрация ================= -->
+    <section class="sec sec-alt tour-sec" id="tour">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">Демонстрация</p>
+          <h2 class="h2">Тур по системе: от загрузки до рабочего стола</h2>
+          <p class="lead">Шесть коротких сцен показывают, как Galaxy OS выглядит в работе. Демонстрация идёт
+            сама — её можно поставить на паузу или выбрать любую главу.</p>
+        </div>
+
+        <div class="tour reveal" id="tour-demo">
+          <div class="tour-stage">
+            <div class="tour-screen" id="tour-screen" data-scene="desktop" aria-hidden="true">
+              <div class="tour-wall tw-a"></div>
+              <div class="tour-wall tw-b"></div>
+
+              <div class="tour-scene t-boot">
+                <span class="tour-boot-logo" data-icon="galaxy"></span>
+                <p class="tour-boot-name">Galaxy OS <span>26.12</span></p>
+                <div class="tour-boot-bar"><i></i></div>
+              </div>
+
+              <div class="tour-scene t-login">
+                <div class="tour-user">
+                  <span class="tour-ava">А</span>
+                  <b>Алекс</b>
+                  <div class="tour-pass">
+                    <span class="tour-dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></span>
+                    <span class="tour-go" data-icon="lock"></span>
+                  </div>
+                  <em>Galaxy OS 26.12</em>
+                </div>
+              </div>
+
+              <div class="tour-desk">
+                <div class="tour-menu">
+                  <span class="tour-m-logo" data-icon="galaxy"></span>
+                  <b>Finder</b>
+                  <span class="tour-m-items"><i>Файл</i><i>Правка</i><i>Вид</i><i>Переход</i></span>
+                  <span class="tour-m-sp"></span>
+                  <span class="tour-m-ic" data-icon="wifi"></span>
+                  <span class="tour-m-bat"><span class="tour-m-bat-ic" data-icon="battery"></span>100 %</span>
+                  <span class="tour-m-clock">вс, 27 дек · 20:29</span>
+                </div>
+
+                <div class="tour-win t-finder">
+                  <div class="tour-win-bar">
+                    <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
+                    <span class="tour-win-name">Finder</span>
+                  </div>
+                  <div class="tour-finder">
+                    <div class="tour-fbar"><i class="on"></i><i></i><i></i><i></i></div>
+                    <div class="tour-files">
+                      <div class="tour-file"><span data-icon="folder"></span><em>Документы</em></div>
+                      <div class="tour-file"><span data-icon="folder"></span><em>Картинки</em></div>
+                      <div class="tour-file"><span data-icon="folder"></span><em>Загрузки</em></div>
+                      <div class="tour-file"><span data-icon="file"></span><em>Заметки.txt</em></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tour-win t-term">
+                  <div class="tour-win-bar">
+                    <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
+                    <span class="tour-win-name">Терминал</span>
+                  </div>
+                  <div class="tour-term">
+                    <div class="tour-term-line"><b>alex@alex-galaxy ~ %</b> <span class="tt-cmd">neofetch</span></div>
+                    <div class="tt-out">
+                      <span><i>Galaxy OS</i> 26.12</span>
+                      <span>Версия: 26.12</span>
+                      <span>Приложения: 8 · Обои: 5</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tour-win t-settings">
+                  <div class="tour-win-bar">
+                    <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
+                    <span class="tour-win-name">Настройки — Внешний вид</span>
+                  </div>
+                  <div class="tour-set">
+                    <span class="tour-set-label">Тема</span>
+                    <div class="tour-seg"><i class="on">Светлое</i><i>Тёмное</i></div>
+                    <span class="tour-set-label">Обои</span>
+                    <div class="tour-walls">
+                      <i style="background-image:url(assets/wallpapers/galaxy.svg)"></i>
+                      <i style="background-image:url(assets/wallpapers/aurora.svg)"></i>
+                      <i class="on" style="background-image:url(assets/wallpapers/graphite.svg)"></i>
+                      <i style="background-image:url(assets/wallpapers/sunset.svg)"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tour-dock">
+                  <span class="tour-dic" style="--i:0" data-icon="launchpad"></span>
+                  <span class="tour-dic" style="--i:1" data-icon="finder"></span>
+                  <span class="tour-dic" style="--i:2" data-icon="notes"></span>
+                  <span class="tour-dic" style="--i:3" data-icon="terminal"></span>
+                  <span class="tour-dic" style="--i:4" data-icon="settings"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tour-side">
+            <ol class="tour-steps" aria-label="Главы демонстрации">
+              <li><button type="button" class="tour-step" data-scene="boot" data-dur="3000"><span class="tour-num">01</span><span class="tour-txt"><b>Загрузка</b><em>Логотип и полоса — как при включении ОС</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step" data-scene="login" data-dur="4400"><span class="tour-num">02</span><span class="tour-txt"><b>Вход</b><em>Учётная запись и пароль под точками</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step on" data-scene="desktop" data-dur="4200" aria-current="step"><span class="tour-num">03</span><span class="tour-txt"><b>Рабочий стол</b><em>Меню-бар, обои и док с приложениями</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step" data-scene="finder" data-dur="4400"><span class="tour-num">04</span><span class="tour-txt"><b>Finder</b><em>Окно папок и файлов открывается сразу</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step" data-scene="term" data-dur="5400"><span class="tour-num">05</span><span class="tour-txt"><b>Терминал</b><em>Команда neofetch рассказывает о системе</em></span><span class="tour-step-bar"><i></i></span></button></li>
+              <li><button type="button" class="tour-step" data-scene="theme" data-dur="5400"><span class="tour-num">06</span><span class="tour-txt"><b>Оформление</b><em>Светлая тема и обои «Графит» — одним переключателем</em></span><span class="tour-step-bar"><i></i></span></button></li>
+            </ol>
+            <div class="wiz-controls tour-controls">
+              <button class="wiz-nav" id="tour-prev" type="button" aria-label="Предыдущая глава">←</button>
+              <button class="wiz-pause" id="tour-play" type="button" aria-pressed="false">Пауза</button>
+              <button class="wiz-nav" id="tour-next" type="button" aria-label="Следующая глава">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ================= Первый запуск ================= -->
     <section class="sec" id="first-run">
@@ -327,6 +452,7 @@
       <p class="foot-note">Сделано как веб-приложение: HTML, CSS и JavaScript. Без внешних шрифтов,
         картинок и библиотек — всё работает без интернета.</p>
       <nav class="foot-links" aria-label="Разделы страницы">
+        <a href="#tour">Демонстрация</a>
         <a href="#first-run">Первый запуск</a>
         <a href="#look">Оформление</a>
         <a href="#apps">Приложения</a>

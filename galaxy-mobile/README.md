@@ -11,6 +11,15 @@
 | `GalaxyOS-Mobile-26.12.apk` | Устанавливается на Android 7.0+ как обычное приложение. |
 | `GalaxyOS-Mobile-26.12.iso` | Загрузочный образ для виртуальной машины (VirtualBox, VMware, QEMU): GalaxyOS Mobile на весь экран в режиме планшета. |
 
+Скачать из релиза v26.12 (GitHub):
+
+- APK (270 КБ): <https://github.com/Maxim-Metal-Cat/galaxy-os/releases/download/v26.12/GalaxyOS-Mobile-26.12.apk>
+  — MD5 `2c98f78219fff42d7d77bf02e53d1fe7`,
+  SHA-256 `631866bdaeac8beece3ff14ee5a1c47f5bd988f63682754cbba9b944c284a347`;
+- ISO (325 МБ): <https://github.com/Maxim-Metal-Cat/galaxy-os/releases/download/v26.12/GalaxyOS-Mobile-26.12.iso>
+  — MD5 `67a10744c118c4d90104e185ef9d4f1d`,
+  SHA-256 `9e4412db1b55fdc644b8afaa0a8d5144d7a5a168be7c3dd975f306d89013d7a3`.
+
 > **Честно:** это не отдельная операционная система и не замена Android.
 > APK — обычное приложение, внутри которого работает Android и его ядро; оно
 > заменяет только рабочий стол (домашний экран). ISO — образ для компьютера

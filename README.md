@@ -24,10 +24,13 @@
   MD5 `5d8ddf7689c842d63d696087de8b38d5`,
   SHA-256 `ce95b78547012dddee7f6f7aeaf8741375884a0c6c8d5800331f144e8669fedb`.
   Сам образ в репозиторий не входит.
-- **GalaxyOS Mobile 26.12:** откройте `galaxy-mobile/index.html` или установите APK
-  `galaxy-mobile/build/GalaxyOS-Mobile-26.12.apk`; готовый образ для виртуалки —
-  `GalaxyOS-Mobile-26.12.iso` в корне проекта (в git не входит). Как поставить и
-  чего остерегаться — в [`galaxy-mobile/README.md`](galaxy-mobile/README.md).
+- **GalaxyOS Mobile 26.12:** откройте `galaxy-mobile/index.html` или скачайте из релиза
+  APK <https://github.com/Maxim-Metal-Cat/galaxy-os/releases/download/v26.12/GalaxyOS-Mobile-26.12.apk>
+  (270 КБ) и образ для виртуалки
+  <https://github.com/Maxim-Metal-Cat/galaxy-os/releases/download/v26.12/GalaxyOS-Mobile-26.12.iso>
+  (325 МБ, MD5 `67a10744c118c4d90104e185ef9d4f1d`); тот же APK лежит в репозитории —
+  `galaxy-mobile/build/GalaxyOS-Mobile-26.12.apk`, сам ISO в git не входит. Как
+  поставить и чего остерегаться — в [`galaxy-mobile/README.md`](galaxy-mobile/README.md).
 
 ## Честно о системе
 

@@ -27,7 +27,7 @@ cp -r "$MOB/index.html" "$MOB/css" "$MOB/js" "$MOB/assets" "$MOB/manifest.webman
 install -m 0755 "$HERE/galaxy-init" "$WORK/rootfs/sbin/galaxy-init"
 
 echo "==> сжимаю rootfs (xz, это занимает несколько минут)"
-mksquashfs "$WORK/rootfs" "$WORK/rootfs.squashfs" -comp xz -b 262144 -all-root -noappend
+mksquashfs "$WORK/rootfs" "$WORK/rootfs.squashfs" -comp xz -b 262144 -all-root -noappend -processors 2
 
 echo "==> собираю ISO"
 mkdir -p "$WORK/iso/galaxy" "$WORK/iso/isolinux" "$WORK/iso/boot"

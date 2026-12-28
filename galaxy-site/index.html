@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06050f">
+  <meta name="description" content="Galaxy OS 26.12 — операционная система в духе macOS: мастер первого запуска, экран входа, 8 приложений, тёмное и светлое оформление и загрузочный образ ISO.">
+  <title>Galaxy OS 26.12 — операционная система, в которой всё на своём месте</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="Galaxy OS 26.12 — наверх">
+        <span class="brand-mark" data-icon="galaxy"></span>
+        <span class="brand-name">Galaxy OS <b>26.12</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Разделы страницы">
+        <a href="#first-run">Первый запуск</a>
+        <a href="#look">Оформление</a>
+        <a href="#apps">Приложения</a>
+        <a href="#download">Скачать</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="../galaxy-os/index.html">Открыть демо</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= Герой ================= -->
+    <section class="hero" id="top">
+      <canvas class="hero-stars" id="stars" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-in">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Версия 26.12 · 26 год, 12 месяц</p>
+        <h1 class="hero-title">Galaxy&nbsp;OS <span class="grad">26.12</span></h1>
+        <p class="hero-lead">Операционная система, в которой всё на своём месте.
+          Первый запуск — как на новом Mac: мастер настройки, учётная запись, экран входа.
+          А дальше — рабочий стол, док, окна и восемь приложений.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#download">Скачать образ</a>
+          <a class="btn btn-ghost btn-lg" href="../galaxy-os/index.html">Попробовать в браузере</a>
+        </div>
+        <ul class="hero-meta">
+          <li>Загрузочный образ 326 МБ</li>
+          <li>Работает без интернета</li>
+          <li>Клавиатура и мышь</li>
+        </ul>
+      </div>
+
+      <div class="wrap hero-stage">
+        <div class="mock" id="mock" aria-hidden="true">
+          <div class="mock-screen">
+            <div class="mock-menu">
+              <span class="mock-logo" data-icon="galaxy"></span>
+              <span class="mock-app">Finder</span>
+              <span class="mock-menu-items"><i>Файл</i><i>Правка</i><i>Вид</i><i>Переход</i></span>
+              <span class="mock-spacer"></span>
+              <span class="mock-status" data-icon="wifi"></span>
+              <span class="mock-battery"><span class="mock-bat-ic" data-icon="battery"></span>100 %</span>
+              <span class="mock-clock">вс, 27 дек · 20:29</span>
+            </div>
+
+            <div class="mock-win mock-finder">
+              <div class="mock-title">
+                <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
+                <span class="mock-title-txt">Finder</span>
+              </div>
+              <div class="mock-finder-body">
+                <div class="mock-side">
+                  <span class="mock-side-on"></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="mock-files">
+                  <div class="mock-file"><span data-icon="folder"></span><em>Документы</em></div>
+                  <div class="mock-file"><span data-icon="folder"></span><em>Картинки</em></div>
+                  <div class="mock-file"><span data-icon="folder"></span><em>Загрузки</em></div>
+                  <div class="mock-file"><span data-icon="file"></span><em>Заметки.txt</em></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-win mock-term">
+              <div class="mock-title">
+                <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
+                <span class="mock-title-txt">Терминал</span>
+              </div>
+              <div class="mock-term-body" id="mock-term">
+                <div class="mt-line"><b>alex@alex-galaxy ~ %</b> <span id="mt-cmd"></span></div>
+                <div class="mt-out" id="mt-out">
+                  <span><i>Galaxy OS</i> 26.12</span>
+                  <span>Версия: 26.12</span>
+                  <span>Приложения: 8 · Обои: 5</span>
+                </div>
+                <div class="mt-line mt-cursor"><b>alex@alex-galaxy ~ %</b> <span class="mt-caret"></span></div>
+              </div>
+            </div>
+
+            <div class="mock-toast">
+              <span class="mock-toast-ic" data-icon="galaxy"></span>
+              <div><b>Galaxy OS 26.12</b><span>Добро пожаловать, Алекс</span></div>
+            </div>
+
+            <div class="mock-dock">
+              <span class="dock-ic" style="--i:0" data-icon="launchpad"></span>
+              <span class="dock-ic" style="--i:1" data-icon="finder"></span>
+              <span class="dock-ic" style="--i:2" data-icon="calendar"></span>
+              <span class="dock-ic" style="--i:3" data-icon="notes"></span>
+              <span class="dock-ic" style="--i:4" data-icon="calculator"></span>
+              <span class="dock-ic" style="--i:5" data-icon="terminal"></span>
+              <span class="dock-ic" style="--i:6" data-icon="settings"></span>
+              <span class="dock-ic" style="--i:7" data-icon="trash"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Бегущая строка ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Мастер первого запуска</span><i>✦</i><span>Экран входа с паролем</span><i>✦</i><span>Пункт управления</span><i>✦</i><span>Launchpad</span><i>✦</i><span>8 приложений</span><i>✦</i><span>5 обоев</span><i>✦</i><span>Тёмная и светлая тема</span><i>✦</i>
+        <span>Мастер первого запуска</span><i>✦</i><span>Экран входа с паролем</span><i>✦</i><span>Пункт управления</span><i>✦</i><span>Launchpad</span><i>✦</i><span>8 приложений</span><i>✦</i><span>5 обоев</span><i>✦</i><span>Тёмная и светлая тема</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ================= Первый запуск ================= -->
+    <section class="sec" id="first-run">
+      <div class="wrap split">
+        <div class="split-text reveal">
+          <p class="kicker">Первый запуск</p>
+          <h2 class="h2">Как на новом Mac —<br>только Galaxy OS</h2>
+          <p class="lead">Включили впервые — и вместо пустого рабочего стола вас встречает
+            мастер настройки. Он спросит главное и быстро приведёт к рабочему столу.</p>
+          <ol class="steps">
+            <li><b>Язык и регион.</b> Русский или English, страна и раскладка клавиатуры.</li>
+            <li><b>Сеть и приватность.</b> Wi‑Fi (в образе без сети — просто «Продолжить») и что делится с разработчиками.</li>
+            <li><b>Galaxy ID.</b> Можно пропустить — система работает и без него.</li>
+            <li><b>Условия и учётная запись.</b> Имя, логин, пароль и подсказка к нему.</li>
+            <li><b>Оформление.</b> Тема, акцент и обои — с живым предпросмотром.</li>
+            <li><b>Готово.</b> «Начинаем работу…» — и экран входа уже с вашим именем.</li>
+          </ol>
+        </div>
+
+        <div class="split-visual reveal">
+          <div class="wiz" id="wizard">
+            <div class="wiz-card" aria-live="polite">
+              <div class="wiz-progress"><span id="wiz-bar"></span></div>
+              <div class="wiz-body" id="wiz-body"></div>
+            </div>
+            <div class="wiz-controls">
+              <button class="wiz-nav" id="wiz-prev" type="button" aria-label="Предыдущий шаг">←</button>
+              <div class="wiz-dots" id="wiz-dots" aria-hidden="true"></div>
+              <button class="wiz-pause" id="wiz-pause" type="button" aria-pressed="false">Пауза</button>
+              <button class="wiz-nav" id="wiz-next" type="button" aria-label="Следующий шаг">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Оформление ================= -->
+    <section class="sec sec-alt" id="look">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">Оформление</p>
+          <h2 class="h2">Тема, акцент и обои — в один клик</h2>
+          <p class="lead">Светлая или тёмная тема, шесть акцентных цветов и пять обоев.
+            Всё меняется сразу и запоминается после перезагрузки. Попробуйте прямо здесь.</p>
+        </div>
+
+        <div class="look reveal" id="look-demo">
+          <div class="look-panel">
+            <div class="look-group">
+              <span class="look-label" id="lbl-theme">Тема</span>
+              <div class="seg" role="group" aria-labelledby="lbl-theme">
+                <button type="button" class="seg-btn" data-theme="light">Светлое</button>
+                <button type="button" class="seg-btn is-on" data-theme="dark">Тёмное</button>
+                <button type="button" class="seg-btn" data-theme="auto">Авто</button>
+              </div>
+            </div>
+            <div class="look-group">
+              <span class="look-label" id="lbl-accent">Акцентный цвет</span>
+              <div class="swatches" id="look-accents" role="group" aria-labelledby="lbl-accent"></div>
+            </div>
+            <div class="look-group">
+              <span class="look-label" id="lbl-wall">Обои</span>
+              <div class="walls" id="look-walls" role="group" aria-labelledby="lbl-wall"></div>
+            </div>
+          </div>
+
+          <div class="look-preview" id="look-preview" data-theme="dark" aria-hidden="true">
+            <div class="lp-wall"></div>
+            <div class="lp-menu">
+              <span class="lp-logo" data-icon="galaxy"></span>
+              <span class="lp-app">Настройки</span>
+              <span class="lp-sp"></span>
+              <span class="lp-ic" data-icon="wifi"></span>
+              <span class="lp-clock">вс, 27 дек · 20:29</span>
+            </div>
+            <div class="lp-win">
+              <div class="lp-win-title">
+                <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
+                <span class="lp-win-name">Внешний вид</span>
+              </div>
+              <div class="lp-win-body">
+                <span class="lp-row lp-row-on"></span>
+                <span class="lp-row"></span>
+                <span class="lp-row"></span>
+                <span class="lp-row"></span>
+              </div>
+            </div>
+            <div class="lp-dock">
+              <span class="lp-dic" data-icon="launchpad"></span>
+              <span class="lp-dic" data-icon="finder"></span>
+              <span class="lp-dic" data-icon="notes"></span>
+              <span class="lp-dic" data-icon="terminal"></span>
+              <span class="lp-dic" data-icon="settings"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Приложения ================= -->
+    <section class="sec" id="apps">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">Приложения</p>
+          <h2 class="h2">Восемь приложений и Launchpad</h2>
+          <p class="lead">Окна перетаскиваются, сворачиваются и разворачиваются. На телефоне
+            каждое окно открывается во весь экран, кнопки — не меньше 44&nbsp;px.</p>
+        </div>
+        <ul class="apps" id="apps-grid">
+          <li class="app reveal"><span class="app-ic" data-icon="finder"></span><div><b>Finder</b><p>Папки, документы и недавние файлы.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="launchpad"></span><div><b>Launchpad</b><p>Все приложения на одном экране, с поиском.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="calendar"></span><div><b>Календарь</b><p>Месяц целиком, сегодня выделено.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="notes"></span><div><b>Заметки</b><p>Быстрые записи, которые сохраняются сами.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="calculator"></span><div><b>Калькулятор</b><p>Четыре действия, проценты и память.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="terminal"></span><div><b>Терминал</b><p>Команды help, ls, cat, open, theme, wall, neofetch.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="textedit"></span><div><b>TextEdit</b><p>Простой редактор для заметок и черновиков.</p></div></li>
+          <li class="app reveal"><span class="app-ic" data-icon="settings"></span><div><b>Настройки</b><p>Оформление, звук и экран, об устройстве.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Скачать ================= -->
+    <section class="sec sec-alt" id="download">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">Скачать</p>
+          <h2 class="h2">Загрузитесь с образа — и всё</h2>
+          <p class="lead">Загрузочный образ Galaxy OS 26.12: Alpine Linux, Chromium в режиме
+            киоска и наш веб-рабочий стол. При первом включении откроется мастер настройки.</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card dl-main reveal">
+            <span class="dl-ic" data-icon="galaxy"></span>
+            <h3>Galaxy-OS-26.12.iso</h3>
+            <p class="dl-size">326 МБ · 341 835 776 байт</p>
+            <p>Готовый загрузочный образ для VirtualBox, VMware и QEMU. 64-битный
+              компьютер, 2 ГБ оперативной памяти.</p>
+            <a class="btn btn-primary btn-lg" href="https://gofile.io/d/K1Mv121K" target="_blank" rel="noopener noreferrer">Скачать образ</a>
+            <p class="dl-note">На Gofile файл хранится ограниченное время. Если ссылка не открылась —
+              проверьте контрольные суммы ниже после повторной загрузки.</p>
+            <dl class="hashes">
+              <div><dt>MD5</dt><dd><code id="h-md5">5d8ddf7689c842d63d696087de8b38d5</code><button type="button" class="copy" data-copy="h-md5" aria-label="Скопировать MD5">Копировать</button></dd></div>
+              <div><dt>SHA-256</dt><dd><code id="h-sha">ce95b78547012dddee7f6f7aeaf8741375884a0c6c8d5800331f144e8669fedb</code><button type="button" class="copy" data-copy="h-sha" aria-label="Скопировать SHA-256">Копировать</button></dd></div>
+            </dl>
+          </article>
+
+          <div class="dl-side">
+            <article class="dl-card reveal">
+              <h3>Проект целиком</h3>
+              <p>Веб-рабочий стол, этот сайт, linux-kit для Ubuntu и Debian — всё в одном архиве.</p>
+              <a class="btn btn-ghost" href="../Galaxy-OS-26.12.zip" download>Galaxy-OS-26.12.zip · 65 КБ</a>
+            </article>
+            <article class="dl-card reveal">
+              <h3>Без установки</h3>
+              <p>Откройте рабочий стол прямо в браузере. При первом запуске — мастер настройки.</p>
+              <a class="btn btn-ghost" href="../galaxy-os/index.html">Открыть рабочий стол</a>
+            </article>
+            <article class="dl-card reveal">
+              <h3>Как запустить образ</h3>
+              <ol class="dl-steps">
+                <li>Создайте виртуальную машину: 64-бит, 2 ГБ ОЗУ, диск не нужен.</li>
+                <li>Подключите <code>Galaxy-OS-26.12.iso</code> как оптический диск и включите ВМ.</li>
+                <li>Пройдите мастер настройки и войдите под своей учётной записью.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <span class="brand-mark" data-icon="galaxy"></span>
+        <div><b>Galaxy OS 26.12</b><span>26 год, 12 месяц</span></div>
+      </div>
+      <p class="foot-note">Сделано как веб-приложение: HTML, CSS и JavaScript. Без внешних шрифтов,
+        картинок и библиотек — всё работает без интернета.</p>
+      <nav class="foot-links" aria-label="Разделы страницы">
+        <a href="#first-run">Первый запуск</a>
+        <a href="#look">Оформление</a>
+        <a href="#apps">Приложения</a>
+        <a href="#download">Скачать</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

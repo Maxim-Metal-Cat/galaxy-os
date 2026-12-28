@@ -1,0 +1,411 @@
+/* Galaxy OS 26.12 — сайт: иконки, звёзды, появление блоков, макет мастера, демо оформления. */
+(function () {
+  'use strict';
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var G = window.Galaxy || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  /* ---------- Иконки ---------- */
+  function paintIcons(root) {
+    $$('[data-icon]', root).forEach(function (el) {
+      var svg = G.icon ? G.icon(el.getAttribute('data-icon')) : '';
+      if (svg) el.innerHTML = svg;
+    });
+  }
+  paintIcons();
+
+  /* ---------- Шапка: фон при прокрутке ---------- */
+  var nav = $('#nav');
+  function onScroll() { if (nav) nav.classList.toggle('scrolled', window.scrollY > 12); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- Появление блоков ---------- */
+  var reveals = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        if (el.classList.contains('app')) {
+          var i = Array.prototype.indexOf.call(el.parentNode.children, el) % 4;
+          if (i) {
+            el.style.transitionDelay = (i * 70) + 'ms';
+            el.addEventListener('transitionend', function () { el.style.transitionDelay = ''; }, { once: true });
+          }
+        }
+        el.classList.add('in');
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Звёздное небо в шапке ---------- */
+  (function stars() {
+    var cv = $('#stars');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    if (!ctx) return;
+    var hero = cv.parentNode;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0, pts = [], raf = 0, frame = 0;
+    var N = 110;
+
+    function size() {
+      var r = hero.getBoundingClientRect();
+      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pts = [];
+      for (var i = 0; i < N; i++) {
+        var rnd = Math.random();
+        pts.push({
+          x: Math.random() * w, y: Math.random() * h,
+          r: rnd * 1.4 + 0.4,
+          a: rnd * 0.5 + 0.3,
+          ph: Math.random() * Math.PI * 2,
+          sp: Math.random() * 0.5 + 0.15,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: (Math.random() - 0.5) * 0.1,
+          c: rnd > 0.82 ? '160,140,255' : (rnd > 0.62 ? '120,170,255' : '255,255,255')
+        });
+      }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -2) p.x = w + 2; else if (p.x > w + 2) p.x = -2;
+        if (p.y < -2) p.y = h + 2; else if (p.y > h + 2) p.y = -2;
+        var tw = 0.65 + 0.35 * Math.sin(frame * 0.02 * p.sp + p.ph);
+        var a = p.a * tw;
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(' + p.c + ',' + a.toFixed(3) + ')';
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.r > 1.3) {
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(' + p.c + ',' + (a * 0.14).toFixed(3) + ')';
+          ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    function loop() { frame++; draw(); raf = requestAnimationFrame(loop); }
+    function start() { if (!raf && !reduce.matches && !document.hidden) raf = requestAnimationFrame(loop); }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+    size();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) start(); else stop(); }, { threshold: 0 }).observe(hero);
+    }
+    if (reduce.matches) draw(); else start();
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    var rt = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { var run = raf; stop(); size(); draw(); if (run) start(); }, 150);
+    });
+    if (reduce.addEventListener) reduce.addEventListener('change', function () { if (reduce.matches) { stop(); draw(); } else start(); });
+  })();
+
+  /* ---------- Лёгкий наклон макета за курсором ---------- */
+  (function tilt() {
+    var mock = $('#mock');
+    if (!mock || reduce.matches || !window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+    var screen = $('.mock-screen', mock);
+    if (!screen) return;
+    var raf = 0, rx = 0, ry = 0;
+    mock.addEventListener('pointermove', function (e) {
+      var r = mock.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      rx = (-py * 4).toFixed(2); ry = (px * 4).toFixed(2);
+      if (!raf) raf = requestAnimationFrame(function () {
+        screen.style.setProperty('--rx', rx + 'deg');
+        screen.style.setProperty('--ry', ry + 'deg');
+        raf = 0;
+      });
+    });
+    mock.addEventListener('pointerleave', function () {
+      screen.style.setProperty('--rx', '0deg');
+      screen.style.setProperty('--ry', '0deg');
+    });
+  })();
+
+  /* ---------- «Терминал» в макете: набирает команду ---------- */
+  (function term() {
+    var cmd = $('#mt-cmd'), out = $('#mt-out');
+    if (!cmd || !out) return;
+    var text = 'neofetch';
+    if (reduce.matches) { cmd.textContent = text; out.classList.add('show'); return; }
+    var i = 0;
+    setTimeout(function tick() {
+      i++;
+      cmd.textContent = text.slice(0, i);
+      if (i < text.length) setTimeout(tick, 85 + Math.random() * 70);
+      else setTimeout(function () { out.classList.add('show'); }, 260);
+    }, 1400);
+  })();
+
+  /* ---------- Мастер первого запуска (живой макет) ---------- */
+  (function wizard() {
+    var wiz = $('#wizard');
+    if (!wiz) return;
+    var body = $('#wiz-body'), bar = $('#wiz-bar'), dots = $('#wiz-dots');
+    var btnPrev = $('#wiz-prev'), btnNext = $('#wiz-next'), btnPause = $('#wiz-pause');
+    if (!body || !bar || !dots) return;
+
+    var WALL = 'assets/wallpapers/';
+    var opt = function (label, on, sub) {
+      return '<li class="wiz-opt' + (on ? ' is-on' : '') + '"><span>' + label + (sub ? ' <small>' + sub + '</small>' : '') + '</span><span class="wiz-opt-ck" aria-hidden="true"></span></li>';
+    };
+    var field = function (label, value, focus) {
+      return '<div class="wiz-field' + (focus ? ' is-focus' : '') + '"><span>' + label + '</span><b>' + value + '</b></div>';
+    };
+    function clock() {
+      var d = new Date();
+      var time = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      var date = d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+      return { time: time, date: date };
+    }
+
+    var steps = [
+      { id: 'welcome', dur: 3200, html: function () {
+        return '<div class="wiz-center"><span class="wiz-logo" data-icon="galaxy"></span>' +
+          '<h3 class="wiz-h">Добро пожаловать в Galaxy OS</h3>' +
+          '<p class="wiz-p">Давайте всё настроим: язык, регион, учётную запись и внешний вид. Это займёт пару минут.</p>' +
+          '<p class="wiz-ver">Версия 26.12 · 26 год, 12 месяц</p></div>';
+      } },
+      { id: 'lang', dur: 2200, html: function () {
+        return '<h3 class="wiz-h">Выберите язык</h3><p class="wiz-p">На этом языке будет работать мастер настройки и системные часы.</p>' +
+          '<ul class="wiz-list">' + opt('Русский', true) + opt('English', false) + '</ul>';
+      } },
+      { id: 'country', dur: 2200, html: function () {
+        return '<h3 class="wiz-h">Страна или регион</h3><p class="wiz-p">Нужно для формата даты и времени.</p>' +
+          '<ul class="wiz-list">' + opt('Россия', true) + opt('Казахстан', false) + opt('Беларусь', false) + '</ul>';
+      } },
+      { id: 'kb', dur: 2200, html: function () {
+        return '<h3 class="wiz-h">Раскладка клавиатуры</h3><p class="wiz-p">Основная раскладка вашей клавиатуры.</p>' +
+          '<ul class="wiz-list">' + opt('Русская — английская', true) + opt('Английская', false) + opt('Немецкая', false) + '</ul>';
+      } },
+      { id: 'wifi', dur: 2800, html: function () {
+        return '<h3 class="wiz-h">Подключение к сети Wi-Fi</h3>' +
+          '<p class="wiz-p">Этот образ Galaxy OS 26.12 работает без сети: Wi-Fi и интернет в нём недоступны. Можно продолжить настройку без подключения.</p>' +
+          '<ul class="wiz-list">' + opt('Продолжить без сети', true, '→') + '</ul>';
+      } },
+      { id: 'priv', dur: 3600, html: function () {
+        return '<h3 class="wiz-h">Конфиденциальность и данные</h3><ul class="wiz-priv">' +
+          '<li>Galaxy OS 26.12 — демонстрационный образ: он работает полностью локально и ничего не отправляет в интернет.</li>' +
+          '<li>Имя, пароль и подсказка сохраняются только в браузере на этом компьютере.</li>' +
+          '<li>Диагностика и аналитика не собираются и никуда не передаются.</li>' +
+          '<li>Пароль нужен только для демонстрации экрана блокировки.</li></ul>';
+      } },
+      { id: 'id', dur: 2600, html: function () {
+        return '<h3 class="wiz-h">Вход в Galaxy ID</h3><p class="wiz-p">Galaxy ID — единая учётная запись для сервисов Galaxy.</p>' +
+          '<div class="wiz-fields">' + field('Galaxy ID (эл. почта)', 'name@example.com', true) + field('Пароль', '••••••') + '</div>' +
+          '<ul class="wiz-list">' + opt('Настроить позже', false, '→') + '</ul>';
+      } },
+      { id: 'terms', dur: 2800, html: function () {
+        return '<h3 class="wiz-h">Условия использования</h3>' +
+          '<div class="wiz-terms" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
+          '<div class="wiz-age is-on"><span class="wiz-opt-ck" aria-hidden="true"></span>Я принимаю условия использования</div>';
+      } },
+      { id: 'acc', dur: 3200, html: function () {
+        return '<h3 class="wiz-h">Создание учётной записи</h3><p class="wiz-p">Это имя будет отображаться на экране входа.</p>' +
+          '<div class="wiz-fields">' + field('Имя и фамилия', 'Алекс Петров', true) + field('Имя учётной записи', 'alex') +
+          field('Пароль', '••••••••') + field('Подтвердите пароль', '••••••••') + '</div>';
+      } },
+      { id: 'look', dur: 3200, html: function () {
+        return '<h3 class="wiz-h">Выберите оформление</h3><p class="wiz-p">Это можно изменить позже в Настройках.</p>' +
+          '<div class="wiz-look">' +
+          '<div class="wiz-wall is-on" style="background-image:url(' + WALL + 'galaxy.svg)"><b>Галактика</b></div>' +
+          '<div class="wiz-wall" style="background-image:url(' + WALL + 'aurora.svg)"><b>Северное сияние</b></div></div>' +
+          '<div class="wiz-row"><span class="wiz-chip is-on"><i style="background:#0a84ff"></i>Тёмное</span>' +
+          '<span class="wiz-chip"><i style="background:#bf5af2"></i>Акцент</span></div>';
+      } },
+      { id: 'finish', dur: 4600, html: function () {
+        return '<h3 class="wiz-h">Начинаем работу</h3><p class="wiz-p">Настраиваем Galaxy OS под вас…</p>' +
+          '<div class="wiz-task"><span class="wiz-task-ic" aria-hidden="true"></span><span>Создаём учётную запись Алекс Петров</span></div>' +
+          '<div class="wiz-task"><span class="wiz-task-ic" aria-hidden="true"></span><span>Применяем оформление</span></div>' +
+          '<div class="wiz-task"><span class="wiz-task-ic" aria-hidden="true"></span><span>Готовим рабочий стол</span></div>' +
+          '<div class="wiz-finbar"><span></span></div>' +
+          '<span class="wiz-done">Готово — можно входить</span>';
+      }, after: function (root, later) {
+        var tasks = $$('.wiz-task', root), fill = $('.wiz-finbar span', root), done = $('.wiz-done', root);
+        tasks.forEach(function (t, i) {
+          later(function () { t.classList.add('is-run'); }, 250 + i * 900);
+          later(function () { t.classList.remove('is-run'); t.classList.add('is-on'); }, 950 + i * 900);
+        });
+        later(function () { if (fill) fill.style.width = '100%'; }, 350);
+        later(function () { if (done) done.classList.add('show'); }, 2900);
+      } },
+      { id: 'lock', dur: 4200, html: function () {
+        var c = clock();
+        return '<div class="wiz-lockscr"><div class="wiz-time">' + c.time + '</div><div class="wiz-date">' + c.date + '</div>' +
+          '<div class="wiz-ava">А</div><div class="wiz-name">Алекс Петров</div>' +
+          '<div class="wiz-pass" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div>' +
+          '<div class="wiz-ok">Пароль принят — добро пожаловать!</div></div>';
+      }, after: function (root, later) {
+        var dotsEl = $$('.wiz-pass i', root), ok = $('.wiz-ok', root);
+        dotsEl.forEach(function (d, i) { later(function () { d.classList.add('on'); }, 350 + i * 130); });
+        later(function () { if (ok) ok.classList.add('show'); }, 350 + dotsEl.length * 130 + 250);
+      } }
+    ];
+
+    dots.innerHTML = steps.map(function () { return '<i></i>'; }).join('');
+    var idx = 0, timer = 0, stepTimers = [], hold = false, inView = true;
+
+    function clearStepTimers() {
+      clearTimeout(timer);
+      stepTimers.forEach(clearTimeout);
+      stepTimers = [];
+    }
+    function later(fn, ms) { stepTimers.push(setTimeout(fn, ms)); }
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || hold || !inView || reduce.matches) return;
+      timer = setTimeout(function () { show(idx + 1); }, steps[idx].dur);
+    }
+    function markDots() {
+      $$('i', dots).forEach(function (d, k) { d.classList.toggle('on', k === idx); });
+    }
+    function show(i) {
+      clearStepTimers();
+      idx = (i + steps.length) % steps.length;
+      var s = steps[idx];
+      body.innerHTML = s.html();
+      paintIcons(body);
+      bar.style.width = Math.round((idx + 1) / steps.length * 100) + '%';
+      markDots();
+      if (s.after) s.after(body, later);
+      schedule();
+    }
+
+    var paused = reduce.matches;
+    function syncPause() {
+      if (!btnPause) return;
+      btnPause.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      btnPause.textContent = paused ? 'Продолжить' : 'Пауза';
+    }
+    if (btnPause) btnPause.addEventListener('click', function () {
+      paused = !paused;
+      syncPause();
+      schedule();
+    });
+    if (btnPrev) btnPrev.addEventListener('click', function () { show(idx - 1); });
+    if (btnNext) btnNext.addEventListener('click', function () { show(idx + 1); });
+
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      wiz.addEventListener('pointerenter', function () { hold = true; clearTimeout(timer); });
+      wiz.addEventListener('pointerleave', function () { hold = false; schedule(); });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; if (inView) schedule(); else clearTimeout(timer); }, { threshold: 0.15 }).observe(wiz);
+    }
+    if (reduce.addEventListener) reduce.addEventListener('change', function () { paused = reduce.matches; syncPause(); schedule(); });
+
+    syncPause();
+    show(0);
+  })();
+
+  /* ---------- Оформление: тема, акцент, обои ---------- */
+  (function lookDemo() {
+    var look = $('#look-demo');
+    if (!look) return;
+    var preview = $('#look-preview', look);
+    var accWrap = $('#look-accents', look), wallWrap = $('#look-walls', look);
+    if (!preview || !accWrap || !wallWrap) return;
+
+    var accents = (G.accents && G.accents.length) ? G.accents : [{ id: 'blue', name: 'Синий', color: '#0a84ff' }];
+    accWrap.innerHTML = accents.map(function (a, i) {
+      return '<button type="button" class="swatch' + (i === 0 ? ' is-on' : '') + '" data-color="' + a.color + '" aria-label="Акцент: ' + a.name + '" aria-pressed="' + (i === 0) + '" title="' + a.name + '"><i style="background:' + a.color + '"></i></button>';
+    }).join('');
+
+    var walls = [
+      { id: 'galaxy', name: 'Галактика' }, { id: 'aurora', name: 'Северное сияние' },
+      { id: 'midnight', name: 'Полночь' }, { id: 'sunset', name: 'Закат' }, { id: 'graphite', name: 'Графит' }
+    ];
+    wallWrap.innerHTML = walls.map(function (w, i) {
+      return '<button type="button" class="wall' + (i === 0 ? ' is-on' : '') + '" data-wall="' + w.id + '" style="background-image:url(assets/wallpapers/' + w.id + '.svg)" aria-label="Обои: ' + w.name + '" aria-pressed="' + (i === 0) + '"></button>';
+    }).join('');
+
+    function swap() {
+      preview.classList.remove('swap');
+      void preview.offsetWidth;
+      preview.classList.add('swap');
+    }
+    function pick(group, btn) {
+      $$('button', group).forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    function applyTheme(name) {
+      var t = name;
+      if (t === 'auto') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      preview.setAttribute('data-theme', t);
+    }
+
+    look.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button') : null;
+      if (!btn) return;
+      if (btn.classList.contains('seg-btn')) {
+        pick(btn.parentNode, btn);
+        applyTheme(btn.getAttribute('data-theme'));
+        swap();
+      } else if (btn.classList.contains('swatch')) {
+        pick(accWrap, btn);
+        preview.style.setProperty('--accent', btn.getAttribute('data-color'));
+      } else if (btn.classList.contains('wall')) {
+        pick(wallWrap, btn);
+        var wall = $('.lp-wall', preview);
+        if (wall) wall.style.backgroundImage = 'url(assets/wallpapers/' + btn.getAttribute('data-wall') + '.svg)';
+        swap();
+      }
+    });
+
+    var scheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    if (scheme && scheme.addEventListener) scheme.addEventListener('change', function () {
+      var auto = $('.seg-btn.is-on[data-theme="auto"]', look);
+      if (auto) applyTheme('auto');
+    });
+    applyTheme('dark');
+  })();
+
+  /* ---------- Копирование контрольных сумм ---------- */
+  $$('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.textContent.trim(), ok = false;
+      function done() {
+        btn.textContent = ok ? 'Скопировано' : 'Не удалось';
+        btn.classList.toggle('ok', ok);
+        setTimeout(function () { btn.textContent = 'Копировать'; btn.classList.remove('ok'); }, 1800);
+      }
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          ok = document.execCommand('copy');
+          ta.remove();
+        } catch (e) { ok = false; }
+        done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { ok = true; done(); }, fallback);
+      } else fallback();
+    });
+  });
+})();

@@ -171,7 +171,7 @@
     w.promise = new Promise(function (res, rej) { w.resolve = res; w.reject = rej; });
     waiters[code] = w;
     var s = document.createElement('script');
-    s.src = 'js/i18n/' + code + '.js?v=2612.3';
+    s.src = 'js/i18n/' + code + '.js?v=2612.4';
     s.async = true;
     s.onerror = function () { delete waiters[code]; w.reject(new Error('i18n: ' + code)); };
     document.head.appendChild(s);

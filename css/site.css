@@ -773,7 +773,43 @@ html.booted .mock-screen { animation: mock-in 1.1s cubic-bezier(.2, .7, .2, 1) .
   animation-delay: calc(.36s - var(--tl, 0s)); animation-play-state: paused;
 }
 
-/* финальная карточка: затемнение 123.13–124.93 с идёт вместе с затемнением видео */
+/* главы 27.1: номер главы, плашка «новое в 27.1», заголовок и подзаголовок по центру чёрного кадра */
+.tr-c-ch.is-on {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 70px;
+}
+.tr-c-ch .tr-k, .tr-c-ch .tr-h1, .tr-c-ch .tr-sub { position: static; left: auto; right: auto; top: auto; }
+.tr-c-ch .tr-chip, .tr-rec-chip {
+  display: inline-block; padding: 7px 22px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  letter-spacing: .24em; text-indent: .24em; text-transform: uppercase; color: #0b0f22;
+  background: linear-gradient(90deg, #8fb2ff, #c39bff); opacity: 0;
+  animation: trO-up .4s ease-out both; animation-delay: calc(.05s - var(--tl, 0s)); animation-play-state: paused;
+}
+.tr-c-ch .tr-chip.is-off { display: none; }
+.tr-c-ch .tr-k { font-size: 15px; letter-spacing: .5em; text-indent: .5em; margin-bottom: 18px; }
+.tr-c-ch .tr-chip:not(.is-off) + .tr-k { margin-bottom: 16px; }
+.tr-c-ch .tr-h1 {
+  font-size: 48px; font-weight: 800; letter-spacing: .1em; text-indent: .1em; line-height: 1.12; white-space: nowrap;
+  animation-delay: calc(.18s - var(--tl, 0s)); animation-duration: .4s;
+}
+.tr-c-ch .tr-sub {
+  margin-top: 26px; max-width: 1040px; font-size: 24px; line-height: 1.35; color: #b9c4ee; white-space: normal;
+  animation-delay: calc(.34s - var(--tl, 0s)); animation-duration: .42s;
+}
+
+/* «новое в 27.1»: четыре пункта один за другим */
+.tr-c-rec.is-on { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 90px; }
+.tr-rec-chip { margin-bottom: 38px; }
+.tr-rec-list { display: flex; flex-direction: column; gap: 30px; width: 100%; max-width: 1050px; text-align: start; }
+.tr-rec-item {
+  display: flex; gap: 26px; align-items: flex-start; opacity: 0;
+  animation: trO-up .65s cubic-bezier(.16, .84, .3, 1) both;
+  animation-delay: calc((.5s + var(--i, 0) * 1.6s) - var(--tl, 0s)); animation-play-state: paused;
+}
+.tr-rec-n { flex: 0 0 auto; width: 56px; padding-top: 6px; font-size: 22px; font-weight: 800; color: #9fb4ff; font-variant-numeric: tabular-nums; }
+.tr-rec-t { font-size: 30px; font-weight: 700; letter-spacing: .04em; line-height: 1.15; }
+.tr-rec-s { margin-top: 6px; font-size: 20px; line-height: 1.35; color: #b9c4ee; }
+
+/* финальная карточка: затемнение идёт вместе с затемнением видео */
 .tr-tag {
   position: absolute; left: 0; right: 0; top: 585px; font-size: 30px; font-weight: 400; color: #dfe6ff;
   opacity: 0; animation: trO-up .8s cubic-bezier(.16, .84, .3, 1) both;
@@ -786,8 +822,8 @@ html.booted .mock-screen { animation: mock-in 1.1s cubic-bezier(.2, .7, .2, 1) .
 }
 .tr-fade { position: absolute; inset: 0; background: #000; opacity: 0; }
 .tr-c-end.is-on .tr-fade {
-  animation: trO-fout 1.8s linear both;
-  animation-delay: calc(6.47s - var(--tl, 0s)); animation-play-state: paused;
+  animation: trO-fout 3s linear both;
+  animation-delay: calc(var(--fd, 6.47s) - var(--tl, 0s)); animation-play-state: paused;
 }
 
 /* постер (до первого запуска): те же две строки, но без анимации */
@@ -803,7 +839,8 @@ html.booted .mock-screen { animation: mock-in 1.1s cubic-bezier(.2, .7, .2, 1) .
 
 /* справа налево: без разрядки, иначе ломается слитное написание арабского и иврита */
 .tr-ov.is-rtl .tr-i-kicker, .tr-ov.is-rtl .tr-i-foot, .tr-ov.is-rtl .tr-k,
-.tr-ov.is-rtl .tr-h1, .tr-ov.is-rtl .tr-small { letter-spacing: 0; text-indent: 0; }
+.tr-ov.is-rtl .tr-h1, .tr-ov.is-rtl .tr-small, .tr-ov.is-rtl .tr-chip, .tr-ov.is-rtl .tr-rec-chip,
+.tr-ov.is-rtl .tr-rec-t { letter-spacing: 0; text-indent: 0; }
 @media (prefers-reduced-motion: reduce) {
   .tr-c-intro.is-on { animation: none; }
 }

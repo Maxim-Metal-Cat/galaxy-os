@@ -1,9 +1,9 @@
-# Galaxy OS 26.12 на настоящем Linux
+# Galaxy OS 27.1 на настоящем Linux
 
-Galaxy OS 26.12 — это веб-рабочий стол в стиле macOS (`../galaxy-os`), который
+Galaxy OS 27.1 — это веб-рабочий стол в стиле macOS (`../galaxy-os`), который
 запускается поверх обычного Linux. Этот набор (`linux-kit`) превращает
 Ubuntu/Debian с GNOME в «Galaxy OS»: после загрузки сразу открывается
-полноэкранный рабочий стол, а система представляется как Galaxy OS 26.12.
+полноэкранный рабочий стол, а система представляется как Galaxy OS 27.1.
 
 > Честно: это не отдельный дистрибутив и не macOS. Ядро и драйверы остаются
 > линуксовыми (GNOME + Chromium в режиме киоска), а интерфейс — веб-страница,
@@ -39,7 +39,7 @@ sudo ./linux-kit/install.sh --user alice   # киоск для пользова�
 | 1 | Ставит `chromium` и `python3` через `apt`, если их нет |
 | 2 | Копирует веб-рабочий стол в `/opt/galaxy-os` |
 | 3 | Кладёт запускалку `/usr/local/bin/galaxy-session` |
-| 4 | Добавляет пункт меню «Galaxy OS 26.12» и автозапуск киоска в GNOME (`/etc/xdg/autostart/galaxy-os-kiosk.desktop`) |
+| 4 | Добавляет пункт меню «Galaxy OS 27.1» и автозапуск киоска в GNOME (`/etc/xdg/autostart/galaxy-os-kiosk.desktop`) |
 | 5 | Включает автологин в GDM для выбранного пользователя (`/etc/gdm3/custom.conf`, копия — `custom.conf.galaxy-os.bak`) |
 | 6 | Меняет название в `/etc/os-release` и `/etc/issue` (копия — `/etc/os-release.galaxy-os.bak`) |
 

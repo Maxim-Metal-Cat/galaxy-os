@@ -5,19 +5,20 @@
   const esc = G.esc;
   const icon = G.icon;
   const VER_KEY = 'galaxy-os-version-v1';
-  const BASE_VERSION = '26.12';
+  const BASE_VERSION = '27.1';
 
-  /* Запасной манифест: окно показывается, даже если update.json недоступен. */
+  /* Запасной манифест: окно показывается, даже если update.json недоступен.
+     Пакета на сервере нет (url пустой) — обновление 27.1 встроенное, ставится сразу. */
   const FALLBACK = {
-    version: '26.12.1',
-    released: '28 декабря 2026',
-    size: 1181116006,
-    url: 'https://github.com/Maxim-Metal-Cat/galaxy-os/releases/download/v26.12.1/GalaxyOS-Update-26.12.1.pkg',
+    version: '27.1',
+    released: '1 января 2027',
+    size: 0,
+    url: '',
     notes: [
-      'Новое приложение «Обновление ПО»: проверяет сервер обновлений и показывает доступные версии.',
-      'Загрузка обновления с прогрессом, скоростью и оставшимся временем.',
-      'После загрузки система устанавливает обновление и перезагружается.',
-      'Проверить обновления можно в «Об этом Galaxy» и в Настройках → Об устройстве.',
+      'Сворачивание окна «джинном» в иконку дока — как в macOS.',
+      'Разворачивание из дока: обратная анимация и подпрыгивание иконки приложения.',
+      'Плавная максимизация и возврат размера зелёной кнопкой.',
+      'Версия системы — 27.1 (27-й год, 1-й месяц).',
       'Исправления интерфейса и локализации.'
     ]
   };
@@ -28,7 +29,7 @@
   function setVersion(v) {
     try { localStorage.setItem(VER_KEY, v); } catch (e) { /* приватный режим */ }
   }
-  /* Сравнение версий вида «26.12.1»: >0 — a новее b. */
+  /* Сравнение версий вида «27.1»: >0 — a новее b. */
   function cmpVersion(a, b) {
     const pa = String(a || '').split('.').map((x) => parseInt(x, 10) || 0);
     const pb = String(b || '').split('.').map((x) => parseInt(x, 10) || 0);
@@ -68,7 +69,7 @@
       version: String(m.version),
       released: m.released || '',
       size: Math.max(0, Number(m.size) || 0),
-      url: String(m.url || FALLBACK.url),
+      url: String(m.url || ''),
       notes: Array.isArray(m.notes) ? m.notes.map(String) : []
     };
   }
@@ -115,7 +116,14 @@
     const m = state.manifest;
     if (!m) return;
     if (state.status === 'downloading') return;
-    state.status = 'downloading'; state.got = 0; state.speed = 0; state.error = '';
+    state.error = '';
+    if (!m.url) {
+      // Пакета на сервере нет — обновление встроенное, сразу готово к установке.
+      state.status = 'ready'; state.got = 0; state.speed = 0;
+      emit();
+      return;
+    }
+    state.status = 'downloading'; state.got = 0; state.speed = 0;
     state.abort = new AbortController();
     emit();
     let lastT = performance.now(), lastBytes = 0;
@@ -212,7 +220,7 @@
           html = '<div class="upd-head"><div class="upd-logo" aria-hidden="true">' + icon('galaxy') + '</div>' +
             '<div><div class="upd-kicker">Доступно обновление</div>' +
             '<div class="upd-title">Galaxy OS ' + esc(m.version) + '</div>' +
-            '<div class="upd-sub">Вес: ' + esc(fmtBytes(m.size)) + (m.released ? ' · ' + esc(m.released) : '') + '</div></div></div>' +
+            '<div class="upd-sub">' + esc(m.size ? 'Вес: ' + fmtBytes(m.size) : 'Встроенное обновление') + (m.released ? ' · ' + esc(m.released) : '') + '</div></div></div>' +
             '<div class="upd-notes"><div class="upd-notes-h">Что нового</div><ul>' +
             (m.notes.length ? m.notes.map((n) => '<li>' + esc(n) + '</li>').join('') : '<li>Обновление системы.</li>') +
             '</ul></div>' +
@@ -234,7 +242,7 @@
         } else if (state.status === 'ready' && m) {
           html = '<div class="upd-head"><div class="upd-logo ok" aria-hidden="true">' + icon('galaxy') + '</div>' +
             '<div><div class="upd-title">Обновление загружено</div>' +
-            '<div class="upd-sub">Galaxy OS ' + esc(m.version) + ' · ' + esc(fmtBytes(m.size)) + '</div></div></div>' +
+            '<div class="upd-sub">Galaxy OS ' + esc(m.version) + (m.size ? ' · ' + esc(fmtBytes(m.size)) : '') + '</div></div></div>' +
             '<div class="upd-notes"><div class="upd-notes-h">Готово к установке</div>' +
             '<p class="upd-p">Система установит обновление и автоматически перезагрузится. Сохранённые заметки и настройки останутся на месте.</p></div>' +
             '<div class="upd-foot"><div class="upd-cur">Установлена версия ' + esc(cur) + '</div>' +

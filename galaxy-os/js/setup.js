@@ -1,4 +1,4 @@
-/* Мастер первоначальной настройки Galaxy OS 26.12.1 — «первое включение» в духе macOS:
+/* Мастер первоначальной настройки Galaxy OS 27.1 — «первое включение» в духе macOS:
    язык и регион, клавиатура, сеть, Galaxy ID, условия, учётная запись, оформление.
    Ответы хранятся в localStorage (ключ galaxy-os-setup-v1) и используются экраном
    блокировки, терминалом и часами. */
@@ -90,9 +90,9 @@
   const KEYBOARDS = ['ru', 'en', 'de', 'fr', 'es'];
 
   const TERMS_RU = [
-    'Условия использования Galaxy OS 26.12.1 (демонстрационный текст)',
+    'Условия использования Galaxy OS 27.1 (демонстрационный текст)',
     '',
-    '1. Galaxy OS 26.12.1 — интерактивная демонстрация рабочего стола в духе macOS, собранная как веб-приложение и загрузочный образ.',
+    '1. Galaxy OS 27.1 — интерактивная демонстрация рабочего стола в духе macOS, собранная как веб-приложение и загрузочный образ.',
     '2. Образ не записывает данные на диск: все настройки, файлы и заметки существуют только до перезагрузки.',
     '3. Программа предоставляется «как есть», без каких-либо гарантий.',
     '4. Пароль из мастера настройки хранится в браузере в открытом виде и нужен только для демонстрации экрана блокировки — не используйте настоящий пароль.',
@@ -100,9 +100,9 @@
     '6. Продолжая, вы соглашаетесь с этими условиями.'
   ].join('\n');
   const TERMS_EN = [
-    'Galaxy OS 26.12.1 Terms of Use (demo text)',
+    'Galaxy OS 27.1 Terms of Use (demo text)',
     '',
-    '1. Galaxy OS 26.12.1 is an interactive macOS-style desktop demo, built as a web app and a bootable image.',
+    '1. Galaxy OS 27.1 is an interactive macOS-style desktop demo, built as a web app and a bootable image.',
     '2. The image writes nothing to disk: all settings, files and notes last only until reboot.',
     '3. The software is provided "as is", without warranty of any kind.',
     '4. The password from the setup assistant is stored in the browser as plain text and only demonstrates the lock screen — do not use a real password.',
@@ -114,7 +114,7 @@
     ru: {
       back: 'Назад', next: 'Продолжить', start: 'Начать',
       welcomeTitle: 'Добро пожаловать в Galaxy OS',
-      welcomeSub: 'Версия 26.12.1 · 26 год, 12 месяц',
+      welcomeSub: 'Версия 27.1 · 27 год, 1 месяц',
       welcomeText: 'Давайте всё настроим: язык, регион, учётную запись и внешний вид. Это займёт пару минут.',
       demoNote: 'Демо-образ: настройки сохраняются до перезагрузки компьютера.',
       langTitle: 'Выберите язык', langSub: 'На этом языке будет работать мастер настройки и системные часы.',
@@ -127,7 +127,7 @@
       wifiNext: 'Продолжить без сети',
       privTitle: 'Конфиденциальность и данные',
       privItems: [
-        'Galaxy OS 26.12.1 — демонстрационный образ: он работает полностью локально и ничего не отправляет в интернет.',
+        'Galaxy OS 27.1 — демонстрационный образ: он работает полностью локально и ничего не отправляет в интернет.',
         'Всё, что вы вводите в мастере настройки (имя, пароль, подсказка), сохраняется только в памяти браузера на этом компьютере и исчезает после перезагрузки.',
         'Диагностика и аналитика не собираются и никуда не передаются.',
         'Пароль нужен только для демонстрации экрана блокировки и не защищает реальные данные.'
@@ -152,7 +152,7 @@
     en: {
       back: 'Back', next: 'Continue', start: 'Get Started',
       welcomeTitle: 'Welcome to Galaxy OS',
-      welcomeSub: 'Version 26.12.1 · year 26, month 12',
+      welcomeSub: 'Version 27.1 · year 27, month 1',
       welcomeText: 'Let’s set everything up: language, region, your account and the look. It takes a couple of minutes.',
       demoNote: 'Demo image: settings last until the computer is rebooted.',
       langTitle: 'Choose your language', langSub: 'The setup assistant and the system clock will use it.',
@@ -165,7 +165,7 @@
       wifiNext: 'Continue Without Network',
       privTitle: 'Privacy & Data',
       privItems: [
-        'Galaxy OS 26.12.1 is a demo image: it runs fully locally and sends nothing to the internet.',
+        'Galaxy OS 27.1 is a demo image: it runs fully locally and sends nothing to the internet.',
         'Everything you enter in the setup assistant (name, password, hint) is kept only in this computer’s browser memory and is gone after reboot.',
         'No diagnostics or analytics are collected or shared.',
         'The password only demonstrates the lock screen and does not protect any real data.'

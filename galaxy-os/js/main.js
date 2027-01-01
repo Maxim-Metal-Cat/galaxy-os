@@ -1,4 +1,4 @@
-/* Ядро Galaxy OS 26.12.1: рабочий стол, менеджер окон, док, строка меню,
+/* Ядро Galaxy OS 27.1: рабочий стол, менеджер окон, док, строка меню,
    Launchpad, Пункт управления, загрузка, блокировка и выключение. */
 (function () {
   const G = window.Galaxy;
@@ -179,7 +179,7 @@
     el.lock.setAttribute('aria-hidden', 'true');
     const s = G.setup.lock();
     setTimeout(() => { el.lock.classList.add('hidden'); el.lock.classList.remove('leaving'); }, 460);
-    setTimeout(() => { G.notify('Galaxy OS 26.12.1', s.welcome, 'galaxy'); }, 700);
+    setTimeout(() => { G.notify('Galaxy OS 27.1', s.welcome, 'galaxy'); }, 700);
     // Проверка обновлений после входа: окно «Обновление ПО» появляется само.
     setTimeout(() => { if (G.updater) G.updater.autoCheck(); }, 1800);
   }
@@ -220,7 +220,7 @@
         applySetupProfile(p);
         if (lockAfter) showLock();
         else {
-          G.notify('Galaxy OS 26.12.1', G.setup.lock().done, 'galaxy');
+          G.notify('Galaxy OS 27.1', G.setup.lock().done, 'galaxy');
           setTimeout(() => { if (G.updater) G.updater.autoCheck(); }, 1800);
         }
       }
@@ -291,7 +291,7 @@
     return best;
   }
   function updateDocTitle() {
-    document.title = activeWin ? activeWin.app.name + ' — Galaxy OS 26.12.1' : 'Galaxy OS 26.12.1';
+    document.title = activeWin ? activeWin.app.name + ' — Galaxy OS 27.1' : 'Galaxy OS 27.1';
   }
   function updateDock() {
     el.dock.querySelectorAll('[data-app]').forEach((b) => {
@@ -313,6 +313,7 @@
   function closeWindow(win) {
     const idx = windows.indexOf(win);
     if (idx < 0) return;
+    cancelWindowAnim(win);
     win.closeHandlers.forEach((fn) => { try { fn(); } catch (err) { console.error(err); } });
     win.el.remove();
     windows.splice(idx, 1);
@@ -324,29 +325,150 @@
     }
     updateDock();
   }
+  /* ---------- Анимации окон в духе macOS: «джинн» в иконку дока и обратно ---------- */
+  const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const GENIE_FRAMES = 20, GENIE_SIDE_POINTS = 9;
+  const GENIE_MS = 430, UNGENIE_MS = 400;
+
+  function dockIconEl(win) {
+    return win.appId ? el.dock.querySelector('.dock-item[data-app="' + win.appId + '"] .dock-icon') : null;
+  }
+  /* Куда «стекает» окно: иконка приложения в доке, а для окон без иконки — правый край дока. */
+  function dockTargetRect(win) {
+    const ws = el.workspace.getBoundingClientRect();
+    const ic = dockIconEl(win);
+    const r = ic ? ic.getBoundingClientRect() : el.dock.getBoundingClientRect();
+    const size = Math.max(18, Math.min(r.width, r.height) * 0.38);
+    const cx = ic ? r.left + r.width / 2 : r.right - r.height / 2;
+    return { cx: cx - ws.left, cy: r.top + r.height / 2 - ws.top, w: size, h: size * 0.8 };
+  }
+
+  /* Кадр «джинна» в локальных координатах окна: u = 0 — окно как есть, u = 1 — сжато в точку у иконки.
+     transform растягивает прямоугольник окна в рамку воронки, clip-path вырезает саму воронку. */
+  function genieFrame(geo, target, u) {
+    const centerX = geo.x + geo.w / 2, centerY = geo.y + geo.h / 2;
+    const pullDown = Math.pow(u, 2.1), pullIn = Math.pow(u, 2.35), early = 1 - Math.pow(1 - u, 2);
+    const topY = geo.y + (target.cy - target.h / 2 - geo.y) * pullDown;
+    const botY = geo.y + geo.h + (target.cy + target.h / 2 - (geo.y + geo.h)) * early;
+    const topHalf = geo.w / 2 + (target.w / 2 - geo.w / 2) * pullIn;
+    const botHalf = geo.w / 2 + (target.w / 2 - geo.w / 2) * early;
+    const cx = centerX + (target.cx - centerX) * Math.pow(u, 1.7);
+    const cy = (topY + botY) / 2;
+    const sx = Math.max(.002, (topHalf * 2) / geo.w), sy = Math.max(.002, (botY - topY) / geo.h);
+    const tx = cx - centerX, ty = cy - centerY;
+    const toLocal = (px, py) => (geo.w / 2 + (px - cx) / sx).toFixed(2) + 'px ' + (geo.h / 2 + (py - cy) / sy).toFixed(2) + 'px';
+    const right = [], left = [];
+    for (let i = 0; i < GENIE_SIDE_POINTS; i++) {
+      const s = i / (GENIE_SIDE_POINTS - 1);
+      const hw = botHalf + (topHalf - botHalf) * Math.pow(1 - s, 1.6);
+      const y = topY + (botY - topY) * s;
+      right.push(toLocal(cx + hw, y));
+      left.push(toLocal(cx - hw, y));
+    }
+    return {
+      transform: 'translate(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px) scale(' + sx.toFixed(4) + ', ' + sy.toFixed(4) + ')',
+      clipPath: 'polygon(' + right.concat(left.reverse()).join(', ') + ')'
+    };
+  }
+
+  function cancelWindowAnim(win) {
+    if (!win.anim) return;
+    try { win.anim.cancel(); } catch (e) { /* анимация уже завершена */ }
+    win.anim = null;
+    win.el.style.transformOrigin = '';
+  }
+  function bounceDockIcon(win) {
+    const ic = dockIconEl(win);
+    if (!ic || typeof ic.animate !== 'function') return;
+    ic.animate([
+      { transform: 'translateY(0)' },
+      { transform: 'translateY(-16px) scale(1.12)', offset: .3 },
+      { transform: 'translateY(0)', offset: .58 },
+      { transform: 'translateY(-7px)', offset: .78 },
+      { transform: 'translateY(0)' }
+    ], { duration: 620, easing: 'ease-out' });
+  }
+
   function minimizeWindow(win) {
     if (!win || win.minimized) return;
+    cancelWindowAnim(win);
     win.minimized = true;
-    win.el.classList.add('minimizing');
-    win.el.classList.remove('active');
-    setTimeout(() => {
-      win.el.classList.remove('minimizing');
-      win.el.classList.add('minimized');
-    }, 280);
+    win.el.classList.remove('active', 'opening');
     if (activeWin === win) {
       activeWin = null;
       const next = topmostVisible();
       if (next) focusWindow(next);
       else { renderMenus(); updateDocTitle(); }
     }
+    const settle = () => {
+      if (!win.minimized) return; // окно успели вернуть из дока
+      win.anim = null;
+      win.el.classList.remove('minimizing');
+      win.el.classList.add('minimized');
+    };
+    if (reducedMotion() || typeof win.el.animate !== 'function') { settle(); return; }
+    const ws = el.workspace.getBoundingClientRect(), r = win.el.getBoundingClientRect();
+    const geo = { x: r.left - ws.left, y: r.top - ws.top, w: r.width, h: r.height };
+    const target = dockTargetRect(win);
+    const frames = [];
+    for (let i = 0; i <= GENIE_FRAMES; i++) {
+      const t = i / GENIE_FRAMES, f = genieFrame(geo, target, t);
+      frames.push({ offset: t, transform: f.transform, clipPath: f.clipPath, opacity: t > .88 ? 1 - (t - .88) / .12 : 1 });
+    }
+    win.el.classList.add('minimizing');
+    const anim = win.el.animate(frames, { duration: GENIE_MS, easing: 'linear', fill: 'forwards' });
+    win.anim = anim;
+    anim.onfinish = () => {
+      if (win.anim !== anim) return;
+      try { anim.cancel(); } catch (e) { /* уже снята */ }
+      settle();
+    };
   }
   function restoreWindow(win) {
+    if (!win) return;
+    const wasMinimized = win.minimized;
+    cancelWindowAnim(win);
     win.minimized = false;
-    win.el.classList.remove('minimized');
+    win.el.classList.remove('minimized', 'minimizing', 'opening');
     focusWindow(win);
+    if (!wasMinimized || reducedMotion() || typeof win.el.animate !== 'function') return;
+    bounceDockIcon(win);
+    const ws = el.workspace.getBoundingClientRect(), r = win.el.getBoundingClientRect();
+    const geo = { x: r.left - ws.left, y: r.top - ws.top, w: r.width, h: r.height };
+    const target = dockTargetRect(win);
+    const frames = [];
+    for (let i = 0; i <= GENIE_FRAMES; i++) {
+      const a = i / GENIE_FRAMES;             // ход разворачивания
+      const u = Math.pow(1 - a, 2.2);         // вылетает из дока быстро, оседает мягко
+      const f = genieFrame(geo, target, u);
+      frames.push({ offset: a, transform: f.transform, clipPath: f.clipPath, opacity: Math.min(1, a * 5) });
+    }
+    const anim = win.el.animate(frames, { duration: UNGENIE_MS, easing: 'linear' });
+    win.anim = anim;
+    anim.onfinish = () => { if (win.anim === anim) win.anim = null; };
   }
+  /* Максимизация/возврат размера — FLIP: окно плавно перетекает из старого прямоугольника в новый. */
   function toggleMaximize(win) {
+    if (!win || win.minimized) return;
+    cancelWindowAnim(win);
+    const before = win.el.getBoundingClientRect();
+    const radiusBefore = getComputedStyle(win.el).borderRadius;
     win.el.classList.toggle('maximized');
+    if (reducedMotion() || typeof win.el.animate !== 'function') return;
+    const after = win.el.getBoundingClientRect();
+    const radiusAfter = getComputedStyle(win.el).borderRadius;
+    const dx = before.left - after.left, dy = before.top - after.top;
+    const sx = before.width / after.width, sy = before.height / after.height;
+    win.el.style.transformOrigin = '0 0';
+    const anim = win.el.animate([
+      {
+        transform: 'translate(' + dx.toFixed(2) + 'px, ' + dy.toFixed(2) + 'px) scale(' + sx.toFixed(4) + ', ' + sy.toFixed(4) + ')',
+        borderRadius: radiusBefore
+      },
+      { transform: 'translate(0px, 0px) scale(1, 1)', borderRadius: radiusAfter }
+    ], { duration: 340, easing: 'cubic-bezier(.22, .61, .36, 1)' });
+    win.anim = anim;
+    anim.onfinish = () => { if (win.anim !== anim) return; win.anim = null; win.el.style.transformOrigin = ''; };
   }
 
   function createWindow(app, params) {
@@ -683,7 +805,7 @@
     btn.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
   }
-  const UPDATE_VERSION = '26.12.1';
+  const UPDATE_VERSION = '27.1';
   function updateMenuItem() {
     const cur = G.version ? G.version() : UPDATE_VERSION;
     const available = cur !== UPDATE_VERSION;

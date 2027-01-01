@@ -1,4 +1,4 @@
-/* Иконки, обои и акцентные цвета Galaxy OS 26.12.1 (все — инлайн-SVG, без внешних ресурсов) */
+/* Иконки, обои и акцентные цвета Galaxy OS 27.1 (все — инлайн-SVG, без внешних ресурсов) */
 window.Galaxy = window.Galaxy || {};
 (function () {
   const gearTeeth = [0, 45, 90, 135, 180, 225, 270, 315]
@@ -13,7 +13,7 @@ window.Galaxy = window.Galaxy || {};
 
     launchpad: `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ic-lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f9"/><stop offset="1" stop-color="#c9ccd8"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#ic-lp)"/><g><rect x="12" y="12" width="11" height="11" rx="3" fill="#ff6b6b"/><rect x="26.5" y="12" width="11" height="11" rx="3" fill="#ffb84d"/><rect x="41" y="12" width="11" height="11" rx="3" fill="#4dd07a"/><rect x="12" y="26.5" width="11" height="11" rx="3" fill="#4da3ff"/><rect x="26.5" y="26.5" width="11" height="11" rx="3" fill="#b47dff"/><rect x="41" y="26.5" width="11" height="11" rx="3" fill="#ff7dbb"/><rect x="12" y="41" width="11" height="11" rx="3" fill="#39c6c6"/><rect x="26.5" y="41" width="11" height="11" rx="3" fill="#f4f4f8"/><rect x="41" y="41" width="11" height="11" rx="3" fill="#5c6b8a"/></g></svg>`,
 
-    calendar: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#fff"/><path d="M16 2 H48 A14 14 0 0 1 62 16 V20 H2 V16 A14 14 0 0 1 16 2 Z" fill="#ff453a"/><text x="32" y="15.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#fff">26.12.1</text><text x="32" y="51" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#1c1c1e">26</text></svg>`,
+    calendar: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#fff"/><path d="M16 2 H48 A14 14 0 0 1 62 16 V20 H2 V16 A14 14 0 0 1 16 2 Z" fill="#ff453a"/><text x="32" y="15.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#fff">27.1</text><text x="32" y="51" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#1c1c1e">26</text></svg>`,
 
     notes: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#fff"/><path d="M16 2 H48 A14 14 0 0 1 62 16 V19 H2 V16 A14 14 0 0 1 16 2 Z" fill="#ffd43b"/><rect x="12" y="27" width="40" height="3.5" rx="1.75" fill="#d7d7de"/><rect x="12" y="36" width="40" height="3.5" rx="1.75" fill="#d7d7de"/><rect x="12" y="45" width="26" height="3.5" rx="1.75" fill="#d7d7de"/></svg>`,
 

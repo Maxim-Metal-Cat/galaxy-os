@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Galaxy OS 26.12 — установка поверх Ubuntu/Debian с GNOME.
+# Galaxy OS 27.1 — установка поверх Ubuntu/Debian с GNOME.
 #
 # Что делает:
 #   1. ставит Chromium и python3 (если их нет);
@@ -98,7 +98,7 @@ log "Создаём пункт меню и автозапуск"
 run_sh "cat > /usr/share/applications/galaxy-os.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=Galaxy OS 26.12
+Name=Galaxy OS 27.1
 Comment=Рабочий стол Galaxy OS в полноэкранном режиме
 Exec='$UNIT'
 Icon=computer
@@ -108,7 +108,7 @@ EOF"
 run_sh "cat > '$AUTOSTART_DIR/galaxy-os-kiosk.desktop' <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=Galaxy OS 26.12 (киоск)
+Name=Galaxy OS 27.1 (киоск)
 Exec='$UNIT'
 OnlyShowIn=GNOME;
 X-GNOME-Autostart-enabled=true
@@ -122,17 +122,17 @@ if [ ! -f "$OS_RELEASE_BAK" ]; then
   run cp -a /etc/os-release "$OS_RELEASE_BAK"
 fi
 if [ "$DRY" = 1 ]; then
-  echo "  + записать /etc/os-release: NAME=\"Galaxy OS\", VERSION=\"26.12\", PRETTY_NAME=\"Galaxy OS 26.12 (на базе Linux)\""
+  echo "  + записать /etc/os-release: NAME=\"Galaxy OS\", VERSION=\"27.1\", PRETTY_NAME=\"Galaxy OS 27.1 (на базе Linux)\""
 else
   base="$(. /etc/os-release 2>/dev/null; printf '%s' "${NAME:-Linux}")"
   tmp="$(mktemp)"
   dated="$(date +%Y-%m-%dT%H:%M:%S%z)"
   {
     echo 'NAME="Galaxy OS"'
-    echo 'VERSION="26.12"'
-    echo 'VERSION_ID="26.12"'
+    echo 'VERSION="27.1"'
+    echo 'VERSION_ID="27.1"'
     echo 'VERSION_CODENAME="galaxy"'
-    echo "PRETTY_NAME=\"Galaxy OS 26.12 (на базе $base)\""
+    echo "PRETTY_NAME=\"Galaxy OS 27.1 (на базе $base)\""
     echo 'ID=galaxy'
     echo "ID_LIKE=$(. /etc/os-release 2>/dev/null; printf '%s' "${ID:-debian}")"
     echo "BUILD_DATE=\"$dated\""
@@ -140,7 +140,7 @@ else
   cat "$tmp" > /etc/os-release
   rm -f "$tmp"
 fi
-if [ "$DRY" = 1 ]; then echo '  + printf '"'"'Galaxy OS 26.12 \\n \\l\\n'"'"' > /etc/issue'; else printf 'Galaxy OS 26.12 \\n \\l\\n' > /etc/issue; fi
+if [ "$DRY" = 1 ]; then echo '  + printf '"'"'Galaxy OS 27.1 \\n \\l\\n'"'"' > /etc/issue'; else printf 'Galaxy OS 27.1 \\n \\l\\n' > /etc/issue; fi
 
 # --- автологин и обои GNOME -------------------------------------------------
 if [ "$AUTOLOGIN" = 1 ]; then
@@ -165,13 +165,13 @@ PY
     warn "$GREETER не найден — автологин пропущен (возможно, используется другой дисплейный менеджер)"
   fi
 else
-  warn "Автологин не включён: после входа в GNOME нажмите «Galaxy OS 26.12» в списке приложений."
+  warn "Автологин не включён: после входа в GNOME нажмите «Galaxy OS 27.1» в списке приложений."
 fi
 
 log "Готово!"
 cat <<EOF
 
-  Galaxy OS 26.12 установлена.
+  Galaxy OS 27.1 установлена.
   • Перезагрузите компьютер — после входа откроется полноэкранный рабочий стол Galaxy OS.
   • Выход из киоска: Ctrl+Alt+F3 (консоль) или замените строку Exec в
     $AUTOSTART_DIR/galaxy-os-kiosk.desktop.

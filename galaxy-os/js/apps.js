@@ -1,4 +1,4 @@
-/* Приложения Galaxy OS 26.12.1: Finder, Заметки, Калькулятор, Терминал, Настройки,
+/* Приложения Galaxy OS 27.1: Finder, Заметки, Калькулятор, Терминал, Настройки,
    Об этом Galaxy, Календарь, TextEdit. Каждое приложение — объект в Galaxy.apps. */
 (function () {
   const G = window.Galaxy;
@@ -17,26 +17,26 @@
   const DOCS = {
     welcome: {
       title: 'Добро пожаловать.txt',
-      text: 'Добро пожаловать в Galaxy OS 26.12.1!\n\nЭто интерактивный рабочий стол в духе macOS: строка меню сверху, док снизу, окна с «светофором», Launchpad, Пункт управления, тёмная и светлая темы.\n\nПопробуйте:\n• нажать на значок Galaxy в строке меню (слева сверху);\n• открыть Launchpad из дока;\n• подёргать окна за заголовок и развернуть их зелёной кнопкой;\n• открыть Терминал и ввести help;\n• сменить обои и акцентный цвет в Пункте управления.\n\nВсё работает прямо в браузере и не требует интернета.'
+      text: 'Добро пожаловать в Galaxy OS 27.1!\n\nЭто интерактивный рабочий стол в духе macOS: строка меню сверху, док снизу, окна с «светофором», Launchpad, Пункт управления, тёмная и светлая темы.\n\nПопробуйте:\n• нажать на значок Galaxy в строке меню (слева сверху);\n• открыть Launchpad из дока;\n• подёргать окна за заголовок и развернуть их зелёной кнопкой;\n• открыть Терминал и ввести help;\n• сменить обои и акцентный цвет в Пункте управления.\n\nВсё работает прямо в браузере и не требует интернета.'
     },
     guide: {
       title: 'Инструкция.txt',
-      text: 'Краткая инструкция по Galaxy OS 26.12.1\n\nОКНА\n• Красная кнопка — закрыть, жёлтая — свернуть в док, зелёная — развернуть на весь экран.\n• Окно перетаскивается мышью или пальцем за строку заголовка.\n• Клик по окну делает его активным.\n\nДОК\n• Клик по значку открывает приложение или поднимает уже открытое окно.\n• Точка под значком означает, что приложение открыто.\n\nСТРОКА МЕНЮ\n• Меню Galaxy — настройки, блокировка и выключение.\n• Меню активного приложения меняется при переключении окон.\n\nКЛАВИАТУРА\n• Esc — закрыть меню и Launchpad.\n• Ctrl+Alt+L — заблокировать экран.\n\nПункт управления (справа сверху) — Wi-Fi, Bluetooth, тема, яркость, громкость, акцент и обои.'
+      text: 'Краткая инструкция по Galaxy OS 27.1\n\nОКНА\n• Красная кнопка — закрыть, жёлтая — свернуть в док, зелёная — развернуть на весь экран.\n• Окно перетаскивается мышью или пальцем за строку заголовка.\n• Клик по окну делает его активным.\n\nДОК\n• Клик по значку открывает приложение или поднимает уже открытое окно.\n• Точка под значком означает, что приложение открыто.\n\nСТРОКА МЕНЮ\n• Меню Galaxy — настройки, блокировка и выключение.\n• Меню активного приложения меняется при переключении окон.\n\nКЛАВИАТУРА\n• Esc — закрыть меню и Launchpad.\n• Ctrl+Alt+L — заблокировать экран.\n\nПункт управления (справа сверху) — Wi-Fi, Bluetooth, тема, яркость, громкость, акцент и обои.'
     },
     shortcuts: {
       title: 'Сочетания клавиш.txt',
-      text: 'Сочетания клавиш Galaxy OS 26.12.1\n\nEsc ............... закрыть меню, Launchpad, Пункт управления\nCtrl+Alt+L ........ заблокировать экран\nEnter ............. войти на экране блокировки\n\nВ Калькуляторе (когда окно активно):\n0–9, «,» или «.» .... ввод числа\n+ − * / ............. операции\nEnter или = ........ результат\nBackspace ........... удалить цифру\nEsc ................. сброс (AC)\n\nВ Терминале: ↑ и ↓ — история команд.'
+      text: 'Сочетания клавиш Galaxy OS 27.1\n\nEsc ............... закрыть меню, Launchpad, Пункт управления\nCtrl+Alt+L ........ заблокировать экран\nEnter ............. войти на экране блокировки\n\nВ Калькуляторе (когда окно активно):\n0–9, «,» или «.» .... ввод числа\n+ − * / ............. операции\nEnter или = ........ результат\nBackspace ........... удалить цифру\nEsc ................. сброс (AC)\n\nВ Терминале: ↑ и ↓ — история команд.'
     },
     whatsnew: {
       title: 'Что нового.txt',
-      text: 'Galaxy OS 26.12.1 — что нового\n\n• Новая версия: 26.12.1 (26-й год, 12-й месяц).\n• Тёмная и светлая темы, шесть акцентных цветов и пять обоев.\n• Пункт управления: Wi-Fi, Bluetooth, «Не беспокоить», тема, яркость, громкость, обои.\n• Launchpad с поиском по приложениям.\n• Обновлённый Калькулятор с поддержкой клавиатуры.\n• Терминал с командами help, neofetch, open, theme, ls, cat.\n• Календарь, Заметки с автосохранением и TextEdit.\n\nНастройки сохраняются в браузере и переживают перезагрузку страницы.'
+      text: 'Galaxy OS 27.1 — что нового\n\n• Новая версия: 27.1 (27-й год, 1-й месяц).\n• Сворачивание окна «джинном» в иконку дока — как в macOS.\n• Разворачивание из дока: обратная анимация и подпрыгивание иконки приложения.\n• Плавная максимизация и возврат размера зелёной кнопкой.\n• Тёмная и светлая темы, шесть акцентных цветов и пять обоев.\n• Launchpad с поиском, Пункт управления, Терминал, Калькулятор, Календарь, Заметки.\n\nНастройки сохраняются в браузере и переживают перезагрузку страницы.'
     }
   };
   const TREE = {
     home: { name: 'Домой', children: [{ type: 'dir', id: 'desktop' }, { type: 'dir', id: 'docs' }, { type: 'dir', id: 'downloads' }, { type: 'dir', id: 'pics' }] },
     desktop: { name: 'Рабочий стол', children: [{ type: 'file', name: 'Добро пожаловать.txt', doc: 'welcome' }] },
     docs: { name: 'Документы', children: [{ type: 'file', name: 'Инструкция.txt', doc: 'guide' }, { type: 'file', name: 'Сочетания клавиш.txt', doc: 'shortcuts' }] },
-    downloads: { name: 'Загрузки', children: [{ type: 'file', name: 'Что нового в Galaxy OS 26.12.1.txt', doc: 'whatsnew' }] },
+    downloads: { name: 'Загрузки', children: [{ type: 'file', name: 'Что нового в Galaxy OS 27.1.txt', doc: 'whatsnew' }] },
     pics: { name: 'Изображения', children: [] }
   };
   const SIDE = [
@@ -382,10 +382,10 @@
         neofetch() {
           print('        .-:::.         ' + u.username + '@' + u.hostname);
           print('     .::::::::.       ' + '-'.repeat((u.username + '@' + u.hostname).length));
-          print('    ::::::::::::      OS: Galaxy OS 26.12.1');
+          print('    ::::::::::::      OS: Galaxy OS 27.1');
           print('   ::::::::::::::     Ядро: Galaxy Web');
-          print('    ::::::::::::      Оболочка: gsh 26.12.1');
-          print('     `::::::::\'       Версия: 26.12.1 (26 год, 12 месяц)');
+          print('    ::::::::::::      Оболочка: gsh 27.1');
+          print('     `::::::::\'       Версия: 27.1 (27 год, 1 месяц)');
           print('        `\'`\'`\'        Тема: ' + G.state.theme + ', акцент: ' + G.state.accent);
           print('                      Обои: ' + G.state.wallpaper);
         },
@@ -393,7 +393,7 @@
         pwd() { print('/home/' + u.username); },
         whoami() { print(u.username); },
         hostname() { print(u.hostname); },
-        uname() { print('Galaxy OS 26.12.1 ' + u.hostname + ' x86_64'); },
+        uname() { print('Galaxy OS 27.1 ' + u.hostname + ' x86_64'); },
         date() { print(new Date().toLocaleString(u.locale || 'ru-RU', { dateStyle: 'full', timeStyle: 'medium' })); },
         echo(args, rest) { print(rest); },
         theme(args) {
@@ -437,7 +437,7 @@
         else if (e.key === 'ArrowDown') { e.preventDefault(); if (histPos < history.length - 1) { histPos++; input.value = history[histPos] || ''; } else { histPos = history.length; input.value = ''; } }
         else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); clear(); }
       });
-      print('Galaxy OS 26.12.1 (gsh) — введите help, чтобы увидеть список команд.');
+      print('Galaxy OS 27.1 (gsh) — введите help, чтобы увидеть список команд.');
       print('');
       ctx.win.api = { clear };
       setTimeout(() => input.focus(), 60);
@@ -565,7 +565,7 @@
           pane.appendChild(title);
           const card = document.createElement('div'); card.className = 'set-card';
           const dl = document.createElement('dl'); dl.className = 'about-specs';
-          [['Название', 'Galaxy OS'], ['Модель', 'Galaxy Web 26'], ['Версия', G.version ? G.version() : '26.12.1'], ['Процессор', 'JavaScript-движок браузера'], ['Память', 'localStorage браузера'], ['Экран', window.screen.width + ' × ' + window.screen.height + ' px']].forEach(([k, v]) => {
+          [['Название', 'Galaxy OS'], ['Модель', 'Galaxy Web 27'], ['Версия', G.version ? G.version() : '27.1'], ['Процессор', 'JavaScript-движок браузера'], ['Память', 'localStorage браузера'], ['Экран', window.screen.width + ' × ' + window.screen.height + ' px']].forEach(([k, v]) => {
             const r = document.createElement('div'); r.className = 'about-row';
             r.innerHTML = '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>';
             dl.appendChild(r);
@@ -593,9 +593,9 @@
       const root = ctx.root;
       root.classList.add('app', 'about');
       root.innerHTML = '<div class="about-head"><div class="about-logo" aria-hidden="true">' + icon('galaxy') + '</div>' +
-        '<div class="about-name">Galaxy OS</div><div class="about-sub">Версия ' + esc(G.version ? G.version() : '26.12.1') + ' · 26 год, 12 месяц</div></div>' +
+        '<div class="about-name">Galaxy OS</div><div class="about-sub">Версия ' + esc(G.version ? G.version() : '27.1') + ' · 27 год, 1 месяц</div></div>' +
         '<dl class="about-specs">' +
-        '<div class="about-row"><dt>Название</dt><dd>Galaxy OS ' + esc(G.version ? G.version() : '26.12.1') + '</dd></div>' +
+        '<div class="about-row"><dt>Название</dt><dd>Galaxy OS ' + esc(G.version ? G.version() : '27.1') + '</dd></div>' +
         (G.user ? '<div class="about-row"><dt>Пользователь</dt><dd>' + esc(G.user.fullName + ' (' + G.user.username + ')') + '</dd></div>' : '') +
         '<div class="about-row"><dt>Основа</dt><dd>Веб-рабочий стол в духе macOS</dd></div>' +
         '<div class="about-row"><dt>Ядро</dt><dd>Galaxy Web</dd></div>' +

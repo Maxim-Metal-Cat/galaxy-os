@@ -1,5 +1,5 @@
 /* ============================================================
-   GalaxyOS Mobile 26.12: макет телефона для сайта (герой,
+   GalaxyOS Mobile 27.1: макет телефона для сайта (герой,
    тур и трейлер). Все надписи берутся из словаря сайта и
    перерисовываются при смене языка. Состояние — data-s.
    ============================================================ */
@@ -140,7 +140,7 @@ window.GalaxyMobileUI = (function () {
     }).join('');
 
     root.dir = rtl() ? 'rtl' : 'ltr';
-    root.setAttribute('aria-label', 'GalaxyOS Mobile 26.12');
+    root.setAttribute('aria-label', 'GalaxyOS Mobile 27.1');
   }
 
   function setState(root, state) {

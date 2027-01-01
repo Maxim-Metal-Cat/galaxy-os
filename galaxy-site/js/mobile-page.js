@@ -1,4 +1,4 @@
-/* Galaxy OS 26.12 — страница GalaxyOS Mobile: макеты телефона, вкладки демо и запуск трейлера */
+/* Galaxy OS 27.1 — страница GalaxyOS Mobile: макеты телефона, вкладки демо и запуск трейлера */
 (function () {
   'use strict';
   var I18n = window.GalaxyI18n, UI = window.GalaxyMobileUI;
@@ -8,7 +8,7 @@
   /* ---------- Заголовок вкладки на языке сайта ---------- */
   function setTitle() {
     var t = I18n && I18n.t('dlya-telefonov');
-    document.title = 'GalaxyOS Mobile 26.12 — ' + (t || 'Для телефонов');
+    document.title = 'GalaxyOS Mobile 27.1 — ' + (t || 'Для телефонов');
   }
   setTitle();
   if (I18n && I18n.onChange) I18n.onChange(function () { setTitle(); });

@@ -1,0 +1,175 @@
+/* ============================================================
+   Мастер первоначальной настройки Galaxy OS 27.1
+   (полноэкранный «Setup Assistant» в духе macOS)
+   ============================================================ */
+
+.setup {
+  position: fixed; inset: 0; z-index: 92; overflow: hidden;
+  display: grid; place-items: center; padding: 24px 16px;
+  color: #f5f5f7; background: #0a0a1c;
+  transition: opacity .5s ease, visibility .5s;
+}
+.setup.leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.setup::before {
+  content: ''; position: absolute; inset: -60px; z-index: -1;
+  background-image: linear-gradient(rgba(8, 8, 24, .52), rgba(8, 8, 24, .78)), var(--lock-wall, none);
+  background-size: cover; background-position: center;
+  filter: blur(22px); transform: scale(1.06);
+}
+
+.setup-card {
+  position: relative; width: min(600px, 100%); max-height: 100%;
+  display: flex; flex-direction: column;
+  background: rgba(30, 30, 40, .78);
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 22px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .3);
+  backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);
+  overflow: hidden;
+}
+.setup-progress { height: 3px; background: rgba(255, 255, 255, .12); flex: 0 0 auto; }
+.setup-progress span { display: block; height: 100%; background: linear-gradient(90deg, #5c9dff, #b06bff, #ff5c9d); transition: width .35s ease; }
+.setup-body { padding: 32px 36px 6px; overflow: auto; flex: 1 1 auto; min-height: 0; }
+.setup-foot { display: flex; align-items: center; gap: 8px; padding: 16px 36px 24px; flex: 0 0 auto; }
+.setup-foot .su-grow { flex: 1 1 auto; }
+.setup-foot:empty { display: none; }
+
+/* Кнопки */
+.su-btn {
+  min-height: 44px; padding: 0 22px; border-radius: 10px; border: 0;
+  font-size: 14.5px; font-weight: 600; white-space: nowrap;
+}
+.su-primary { background: #0060df; color: #fff; }
+.su-primary:hover { background: #0a6fea; }
+.su-primary:disabled { background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .42); cursor: default; }
+.su-back { background: rgba(255, 255, 255, .06); color: #f5f5f7; border: 1px solid rgba(255, 255, 255, .2); }
+.su-back:hover { background: rgba(255, 255, 255, .12); }
+.su-ghost { background: transparent; color: #8bbcff; padding: 0 12px; }
+.su-ghost:hover { text-decoration: underline; }
+
+/* Заголовки и текст */
+.su-title { font-size: 24px; font-weight: 700; letter-spacing: -.1px; margin-bottom: 6px; }
+.su-sub { font-size: 14px; color: rgba(235, 235, 245, .7); margin-bottom: 18px; line-height: 1.45; }
+.su-p { font-size: 14.5px; line-height: 1.55; color: rgba(235, 235, 245, .88); margin-bottom: 12px; }
+.su-note { font-size: 12.5px; line-height: 1.45; color: rgba(235, 235, 245, .6); }
+
+/* Приветствие */
+.su-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 12px 0 6px; }
+.su-logo { width: 96px; height: 96px; margin-bottom: 4px; filter: drop-shadow(0 10px 34px rgba(138, 92, 255, .55)); }
+.su-logo svg { width: 100%; height: 100%; }
+.su-hello { font-size: clamp(21px, 5vw, 29px); font-weight: 700; letter-spacing: -.2px; line-height: 1.2; }
+.su-hello-sub { font-size: 14.5px; color: rgba(235, 235, 245, .74); }
+.su-text { font-size: 14.5px; line-height: 1.5; color: rgba(235, 235, 245, .88); max-width: 440px; margin-top: 6px; }
+.su-center .su-note { margin-top: 6px; }
+
+/* Списки выбора */
+.su-list { display: flex; flex-direction: column; gap: 6px; max-height: 322px; overflow: auto; padding-right: 4px; margin-bottom: 6px; }
+.su-opt {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px;
+  padding: 8px 14px; border-radius: 12px; text-align: left;
+  border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05);
+  color: #f5f5f7; font-size: 14.5px;
+}
+.su-opt:hover { background: rgba(255, 255, 255, .1); }
+.su-opt.selected { border-color: rgba(120, 170, 255, .85); background: rgba(80, 140, 255, .22); }
+.su-radio {
+  width: 18px; height: 18px; border-radius: 50%; flex: 0 0 auto;
+  border: 1.5px solid rgba(255, 255, 255, .45); display: grid; place-items: center;
+}
+.su-opt.selected .su-radio { border-color: #6ea8ff; }
+.su-opt.selected .su-radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #6ea8ff; }
+
+/* Поля ввода */
+.su-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.su-label { font-size: 12.5px; font-weight: 600; color: rgba(235, 235, 245, .76); }
+.su-input {
+  width: 100%; min-height: 44px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08);
+  color: #fff; font-size: 15px; outline: none; user-select: text;
+  -webkit-user-select: text;
+}
+.su-input::placeholder { color: rgba(235, 235, 245, .45); }
+.su-input:focus { border-color: #6ea8ff; background: rgba(255, 255, 255, .12); }
+.su-input[aria-invalid="true"] { border-color: #ff7a7a; }
+.su-err { font-size: 12.5px; color: #ff9a9a; min-height: 0; }
+.su-hint { font-size: 12px; color: rgba(235, 235, 245, .58); }
+
+/* Пустое состояние (Wi-Fi) */
+.su-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 26px 18px; border-radius: 14px; text-align: center;
+  background: rgba(0, 0, 0, .22); border: 1px dashed rgba(255, 255, 255, .2);
+  color: rgba(235, 235, 245, .84); font-size: 14px; margin-bottom: 14px;
+}
+.su-empty svg { width: 36px; height: 36px; opacity: .75; }
+.su-empty strong { font-size: 15px; color: #fff; }
+
+/* Условия использования */
+.su-terms {
+  max-height: 224px; overflow: auto; padding: 14px 16px; margin-bottom: 6px;
+  border-radius: 12px; background: rgba(0, 0, 0, .26); border: 1px solid rgba(255, 255, 255, .1);
+  font-size: 13px; line-height: 1.55; color: rgba(235, 235, 245, .88);
+  white-space: pre-line; user-select: text; -webkit-user-select: text;
+}
+.su-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; cursor: pointer; }
+.su-check input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: #3b82f6; }
+
+/* Оформление */
+.su-looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.su-look {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 10px 8px; border-radius: 14px; color: #f5f5f7; font-size: 13.5px;
+  border: 1.5px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05);
+}
+.su-look:hover { background: rgba(255, 255, 255, .1); }
+.su-look.selected { border-color: #6ea8ff; background: rgba(80, 140, 255, .2); }
+.su-look-screen { position: relative; width: 100%; height: 64px; border-radius: 7px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .28); }
+.su-look[data-look="light"] .su-look-screen { background: linear-gradient(160deg, #b9c4ff, #f1c6e6); }
+.su-look[data-look="dark"] .su-look-screen { background: linear-gradient(160deg, #1b1444, #3a1a6b); }
+.su-look[data-look="auto"] .su-look-screen { background: linear-gradient(105deg, #b9c4ff 0 50%, #1b1444 50% 100%); }
+.su-look-bar { position: absolute; top: 0; left: 0; right: 0; height: 7px; }
+.su-look[data-look="light"] .su-look-bar { background: rgba(255, 255, 255, .72); }
+.su-look[data-look="dark"] .su-look-bar { background: rgba(15, 15, 25, .72); }
+.su-look[data-look="auto"] .su-look-bar { background: linear-gradient(90deg, rgba(255, 255, 255, .72) 0 50%, rgba(15, 15, 25, .72) 50% 100%); }
+.su-look-win { position: absolute; left: 12%; top: 16px; width: 52%; height: 24px; border-radius: 4px; background: #fbfbfd; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.su-look[data-look="dark"] .su-look-win { background: #1e1e22; }
+.su-look[data-look="auto"] .su-look-win { background: linear-gradient(90deg, #fbfbfd 0 50%, #1e1e22 50% 100%); }
+.su-look-dock { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); width: 56%; height: 9px; border-radius: 4px; background: rgba(255, 255, 255, .72); }
+.su-look[data-look="dark"] .su-look-dock { background: rgba(255, 255, 255, .26); }
+.su-look[data-look="auto"] .su-look-dock { background: linear-gradient(90deg, rgba(255, 255, 255, .8) 0 50%, rgba(255, 255, 255, .28) 50% 100%); }
+
+.su-group { font-size: 13px; font-weight: 600; color: rgba(235, 235, 245, .76); margin: 0 0 8px; }
+.su-swatches { display: flex; gap: 12px; margin-bottom: 16px; padding: 4px 2px; }
+.su-swatch {
+  width: 44px; height: 44px; border-radius: 50%; padding: 0; border: 0; flex: 0 0 auto;
+  background: var(--sw); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+.su-swatch.selected { box-shadow: 0 0 0 2px #1e1e28, 0 0 0 4px #6ea8ff; }
+.su-walls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.su-wall { padding: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10; border: 1.5px solid rgba(255, 255, 255, .14); background: none; }
+.su-wall img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.su-wall.selected { border-color: #6ea8ff; box-shadow: 0 0 0 2px rgba(110, 168, 255, .5); }
+
+/* Финал: подготовка */
+.su-finish { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 0 8px; text-align: center; }
+.su-fin-bar { width: min(360px, 100%); height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.su-fin-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #5c9dff, #b06bff, #ff5c9d); transition: width .25s linear; }
+.su-fin-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; text-align: left; min-width: min(340px, 100%); }
+.su-fin-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(235, 235, 245, .7); }
+.su-fin-mark { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .3); display: grid; place-items: center; flex: 0 0 auto; font-size: 12px; line-height: 1; }
+.su-fin-item.done { color: #fff; }
+.su-fin-item.done .su-fin-mark { background: #17a35f; border-color: #17a35f; color: #fff; }
+
+@media (max-width: 560px) {
+  .setup { padding: 10px; }
+  .setup-body { padding: 22px 18px 4px; }
+  .setup-foot { padding: 12px 18px 16px; }
+  .su-title { font-size: 21px; }
+  .su-list { max-height: 270px; }
+  .su-walls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .su-looks { gap: 6px; }
+  .su-btn { padding: 0 16px; }
+}
+@media (pointer: coarse) {
+  .su-btn, .su-opt, .su-input { min-height: 46px; }
+  .su-swatch { width: 44px; height: 44px; }
+}
